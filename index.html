@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sky Strike: UFO defence</title>
+<meta name="description" content="Arcade shooter: a stealth fighter flies up and blasts waves of flying saucers. Bosses, upgrades, rescued aliens and cows on parachutes. Play in your browser or on Android.">
+<meta property="og:title" content="Sky Strike: UFO defence">
+<meta property="og:description" content="Defend the sky from UFO waves. Play in your browser or on Android.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Rubik:wght@400;500&display=swap">
+<style>
+/* Layout: full-bleed key-art hero with copy on the sunset side, then a strip of phone screenshots, then a short feature list and footer. */
+:root {
+  --night: #0d1330;
+  --night-2: #151d45;
+  --line: #2a3566;
+  --text: #eef1ff;
+  --muted: #a8b1d8;
+  --coral: #ff8a5c;
+  --coral-deep: #e8613a;
+  --trail: #5ff2e6;
+  --display: "Exo 2", "Segoe UI", system-ui, sans-serif;
+  --body: "Rubik", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--night); color: var(--text); font: 17px/1.6 var(--body); }
+a { color: var(--trail); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--trail); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+
+.top { position: absolute; inset: 0 0 auto; z-index: 2; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 800 18px var(--display); letter-spacing: .02em; color: var(--text); text-decoration: none; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.lang { display: flex; gap: 4px; background: rgba(13,19,48,.55); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 3px; }
+.lang button { font: 500 14px var(--body); color: var(--text); background: none; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--text); color: var(--night); }
+
+.hero { position: relative; min-height: min(88vh, 760px); display: flex; align-items: center;
+  background: url(img/hero.jpg) 72% center / cover no-repeat, #e98a6c; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 120px; background: linear-gradient(transparent, var(--night)); }
+.hero .wrap { position: relative; z-index: 1; width: 100%; padding-block: 110px 140px; }
+.hero-copy { max-width: 470px; }
+h1 { font: 800 clamp(40px, 6.5vw, 72px)/1.02 var(--display); margin: 0 0 18px; letter-spacing: -.01em; text-wrap: balance;
+  color: #fff; text-shadow: 0 2px 24px rgba(80,20,40,.35); }
+h1 span { display: block; font-size: .42em; letter-spacing: .14em; text-transform: uppercase; color: var(--night); text-shadow: none; margin-top: 6px; }
+.lead { font-size: 19px; color: #2b1630; margin: 0 0 28px; max-width: 420px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; font: 600 17px var(--display); text-decoration: none; letter-spacing: .02em; }
+.btn-play { background: var(--night); color: #fff; box-shadow: 0 8px 24px rgba(13,19,48,.35); }
+.btn-play:hover { background: var(--night-2); }
+.btn-play svg { width: 18px; height: 18px; fill: var(--trail); }
+.btn-gp { background: rgba(255,255,255,.75); color: var(--night); }
+.btn-gp small { display: block; font: 500 12px var(--body); letter-spacing: 0; opacity: .75; }
+.btn-gp span { line-height: 1.15; }
+
+.shots { padding-block: 24px 64px; }
+.shots h2, .feat h2 { font: 800 28px var(--display); margin: 0 0 20px; text-wrap: balance; }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.strip img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); scroll-snap-align: start; background: var(--night-2); }
+
+.feat { padding-block: 8px 72px; }
+.feat ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 40px; }
+.feat li { border-top: 2px solid var(--coral); padding-top: 14px; }
+.feat b { display: block; font: 600 18px var(--display); margin-bottom: 4px; }
+.feat p { margin: 0; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-block: 24px 32px; color: var(--muted); font-size: 15px; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .hero { background-position: 78% center; align-items: flex-end; min-height: 92vh; }
+  .hero .wrap { padding-block: 90px 110px; }
+  .hero-copy { position: relative; z-index: 1; }
+  .lead { color: #fff; text-shadow: 0 1px 12px rgba(40,10,30,.6); }
+  h1 span { color: #fff; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(13,19,48,.75)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: transform .15s ease, background .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon-192.png" alt="">Sky Strike</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>Sky Strike<span>UFO defence</span></h1>
+        <p class="lead" data-i="lead">A stealth fighter climbs into a sky full of flying saucers. Shoot them down, beat the bosses, rescue the aliens and the cows.</p>
+        <div class="cta">
+          <a class="btn btn-play" href="play/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span data-i="play">Play in browser</span></a>
+          <a class="btn btn-gp" href="https://play.google.com/store/apps/details?id=com.maxgal81.skystrike" rel="noopener"><span><small data-i="gp_small">Android</small><span data-i="gp">Google Play</span></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shots">
+    <div class="wrap">
+      <h2 data-i="shots">From the game</h2>
+      <div class="strip" id="strip">
+        <img data-shot="1" src="img/en-1.jpg" alt="Gameplay: waves of saucers and a cow on a parachute" loading="lazy">
+        <img data-shot="4" src="img/en-4.jpg" alt="Game screen" loading="lazy">
+        <img data-shot="5" src="img/en-5.jpg" alt="Game screen" loading="lazy">
+        <img data-shot="6" src="img/en-6.jpg" alt="Game screen" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="feat">
+    <div class="wrap">
+      <h2 data-i="feat">What's inside</h2>
+      <ul>
+        <li><b data-i="f1t">Endless stages</b><p data-i="f1">Each stage ends with a boss. The higher you climb, the faster the saucers.</p></li>
+        <li><b data-i="f2t">Hangar and upgrades</b><p data-i="f2">Spend coins on guns, rockets and armour. Pick a skin and a trail.</p></li>
+        <li><b data-i="f3t">Don't hit the passengers</b><p data-i="f3">Aliens and cows parachute down through the battle. Rescue them and keep your guns off them.</p></li>
+        <li><b data-i="f4t">Achievements and quests</b><p data-i="f4">34 achievements, daily quests and login rewards. On Android they count in Google Play Games.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Galshaf · <a href="mailto:maxgaltube@gmail.com">maxgaltube@gmail.com</a></span>
+    <nav><a href="privacy.html" data-i="privacy">Privacy policy</a><a href="play/" data-i="play2">Play</a></nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var T = {
+    ru: {
+      lead: 'Стелс-истребитель взлетает в небо, полное летающих тарелок. Сбивай их, побеждай боссов, спасай инопланетян и коров.',
+      play: 'Играть в браузере', gp_small: 'Android', gp: 'Google Play',
+      shots: 'Кадры из игры', feat: 'Что в игре',
+      f1t: 'Бесконечные этапы', f1: 'В конце каждого этапа ждёт босс. Чем выше, тем быстрее тарелки.',
+      f2t: 'Ангар и улучшения', f2: 'Тратьте монеты на пушки, ракеты и броню. Выбирайте скин и шлейф.',
+      f3t: 'Не стреляй в пассажиров', f3: 'Инопланетяне и коровы спускаются на парашютах прямо через бой. Спасай их и не попади по ним.',
+      f4t: 'Достижения и задания', f4: '34 достижения, ежедневные задания и награды за вход. На Android они засчитываются в Google Play Играх.',
+      privacy: 'Политика конфиденциальности', play2: 'Играть'
+    }
+  };
+  var EN = {};
+  document.querySelectorAll('[data-i]').forEach(function (el) { EN[el.getAttribute('data-i')] = el.textContent; });
+  T.en = EN;
+  function set(lang) {
+    if (!T[lang]) lang = 'en';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i]').forEach(function (el) { var v = T[lang][el.getAttribute('data-i')]; if (v) el.textContent = v; });
+    document.querySelectorAll('[data-shot]').forEach(function (img) { img.src = 'img/' + lang + '-' + img.getAttribute('data-shot') + '.jpg'; });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    try { localStorage.setItem('ss_site_lang', lang); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem('ss_site_lang'); } catch (e) {}
+  var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  set(saved || (nav === 'ru' || nav === 'uk' || nav === 'be' ? 'ru' : 'en'));
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-lang')); }); });
+})();
+</script>
+</body>
+</html>
