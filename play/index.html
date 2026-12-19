@@ -258,6 +258,31 @@
     gap: 10px;
     background: linear-gradient(to top, #080c1a 80%, rgba(8, 12, 26, 0));
   }
+  .pass { display: flex; flex-direction: column; gap: 6px; }
+  .pass .phd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.78rem; color: var(--dim); }
+  .pass .phd b { color: var(--fg); font-family: var(--display); font-weight: 400; font-size: 0.95rem; }
+  .pass .pbuy { width: 100%; min-height: 40px; margin: 4px 0; }
+  .prow { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; align-items: center; }
+  .prow > b { text-align: center; font-family: var(--display); font-weight: 400; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .prow.got > b { color: var(--ship); }
+  .prow.ph span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); text-align: center; }
+  .pc { min-height: 34px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--dim); font: 500 0.72rem var(--body); cursor: pointer; }
+  .pc.prem { border-color: rgba(255, 200, 80, 0.35); }
+  .pc.prem.lockd { opacity: 0.55; }
+  .pc.ready { border-color: var(--ship); color: var(--fg); box-shadow: 0 0 0 1px var(--ship) inset; }
+  .pc.done { opacity: 0.45; text-decoration: line-through; }
+  .pc:disabled { cursor: default; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ccard { position: relative; border-radius: 10px; padding: 6px 4px 5px; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 1px solid var(--line); background: linear-gradient(160deg, #1b2550, #0e1430); }
+  .ccard.r1 { border-color: #4ab0ff; background: linear-gradient(160deg, #1d3d72, #0e1838); }
+  .ccard.r2 { border-color: #b67bff; background: linear-gradient(160deg, #3a2470, #140e34); }
+  .ccard.r3 { border-color: #ffcf4a; background: linear-gradient(160deg, #6a4c12, #241a08); }
+  .ccard i { display: block; width: 72px; height: 72px; max-width: 100%; background-image: url(cards.png); background-size: 600% 300%; background-repeat: no-repeat; }
+  .ccard.lock i { filter: brightness(0) opacity(0.45); }
+  .ccard span { font-size: 0.66rem; line-height: 1.15; color: var(--fg); text-align: center; min-height: 2.3em; overflow-wrap: anywhere; }
+  .ccard.lock span { color: var(--dim); }
+  .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .stsel .dmod { color: var(--fg); font-weight: 500; }
   .stsel { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.76rem; color: var(--dim); line-height: 1.3; }
   .stsel > span { min-width: 0; }
   .stsel .ctl { display: flex; align-items: center; gap: 4px; direction: ltr; flex: none; }
@@ -379,7 +404,7 @@
       sec_weapon: 'Оружие', sec_up: 'Постоянные улучшения', sec_pu: 'Бонусы в бою', sec_set: 'Настройки', sec_lang: 'Язык',
       last: 'Последний вылет', stage_l: 'этап', score_l: 'очки', coins_l: 'монеты', saved_l: 'спасено', record_new: 'новый рекорд',
       b_selected: 'Выбрано', b_select: 'Выбрать', b_max: 'Макс.', b_wear: 'Надеть', b_worn: 'Надето', b_claim: 'Забрать', b_got: 'Получено',
-      b_prog: 'В процессе', b_open: 'Открыть', b_locked: 'Закрыт', b_save: 'Сохранить', b_later: 'Позже', b_tut: 'Пройти обучение ещё раз', b_go: 'Вылет', b_skip: 'Пропустить',
+      b_prog: 'В процессе', b_open: 'Открыть', b_locked: 'Закрыт', b_save: 'Сохранить', b_later: 'Позже', b_tut: 'Пройти обучение ещё раз', b_go: 'Вылет', pass_t: "Боевой пропуск · сезон {0}", pass_lv: "Уровень {0} из {1}", pass_left: "До конца сезона: {0}", pass_free: "Бесплатно", pass_prem: "Премиум", pass_buy: "Открыть премиум", pass_ok: "Премиум-пропуск открыт!", pass_hint: "Очки пропуска дают сбитые враги, наземные цели, этапы, боссы и задания.", pass_lvl: "Пропуск: уровень {0}!", col_t: "Коллекция: {0} из {1}", card_new: "Новая карточка: {0}", card_dup: "Повтор карточки: +{0}", col_hint: "Карточки иногда выпадают у спасённых пришельцев и коров. Золотые пришельцы и коровы приносят их чаще.", col_al: "Пришельцы", col_cow: "Коровы", col_done: "Набор «{0}» собран: {1}", card_names: ["Зелёный Привет", "Бантик", "Турист Зорк", "Шеф Кальмар", "Космонавт Блю", "Скейтер Зип", "Доктор Трёхглаз", "Малыш Блип", "Король Голдо", "Корова-ас", "Корова-космонавт", "Диджей Му", "Корова-ниндзя", "Суперкорова", "Золотая корова", "Близнецы", "Призрак Бу", "Робо-Рекс"], mode_c: "Кампания", mode_s: "Выживание", mode_d: "Вызов дня", mode_s_d: "Без боссов, мир меняется каждые 40 секунд", surv_best: "Рекорд: {0}", mode_d_d: "Этап {0} · {1}", daily_rew: "Награда за первый пройденный этап: {0}", daily_done: "Награда дня уже получена", daily_got: "Вызов дня пройден: {0}", dm_fast: "быстрые тарелки", dm_glass: "одно попадание, урон ×2", dm_swarm: "рой: больше врагов и монет", dm_nobonus: "без бонусов, монеты ×1,5", dm_ground: "наземная атака", q_ground: {"one": "Уничтожьте {n} наземную цель", "few": "Уничтожьте {n} наземные цели", "many": "Уничтожьте {n} наземных целей", "other": "Уничтожьте {n} наземной цели"}, a_g100: ["Сапёр", "Уничтожьте 100 наземных целей"], a_g1000: ["Гроза земли", "Уничтожьте 1000 наземных целей"], a_gb3: ["Штурм", "Победите 3 наземных босса"], b_skip: 'Пропустить',
       s_sfx: 'Звук', s_music: 'Музыка', s_vib: 'Вибрация', on: 'вкл', off: 'выкл',
       start_from: 'Старт с этапа', avail: 'доступно до {0}', a_m10: 'Минус 10', a_m1: 'Минус 1', a_p1: 'Плюс 1', a_p10: 'Плюс 10',
       hint_pu: 'Бонусы выпадают из сбитых тарелок и действуют до конца вылета. Иногда из тарелки выпрыгивает инопланетянин на парашюте: поймайте его самолётом. А ещё тарелки похищают коров.',
@@ -421,7 +446,7 @@
       stage_up: 'ЭТАП', start_in: 'Старт через {0}', prep: 'Подготовка', stage_n: 'Этап {0}', warn: 'Внимание', warn_sub: 'Приближается босс', boss: 'Босс',
       cleared: 'Этап {0} пройден', cleared_sub: '{0}, +1 прочность', go_b: 'Вперёд!', rage: 'Ярость!', flaw: 'Без единой царапины!', boss_label: 'БОСС · {0}',
       down_t: 'Самолёт сбит!', down_tap: 'Нажмите, чтобы продолжить', hud_tut: 'ОБУЧЕНИЕ', hud_stage: 'ЭТАП {0}', bye: 'Пока-пока…', moo: 'Му-у! +1 кристалл', gold: 'Золотой гость! +2 кристалла', popw: 'ПОП!',
-      th: ['Над облаками', 'Закат', 'Ночной рейд', 'Шторм', 'Орбита'], bn: ['Ястреб', 'Крепость', 'Скорпион', 'Улей', 'Кракен', 'Око'], coffee_ok: 'Кофе отбит!', rv_btn: "Продолжить за рекламу", rv_fail: "Реклама сейчас недоступна", sec_auxup: "Улучшение подвесного оружия", auxup_none: "Купите вспомогательное оружие, и здесь можно будет его улучшать.", axd_dmg: "Урон ×{0} · выстрел раз в {1} с", axd_sh: "Щит раз в {0} с", sec_plane: "Самолёт", sec_aux: "Вспомогательное оружие", aux_slots: "слоты {0} из {1}", pl_stats: "Стволов до {0} · подвесок {1}", pl_stats2: "Скорость {0}% · броня +{1}", spd_now: "Скорость с текущим вооружением: {0}%. Чем больше стволов и подвесок, тем медленнее самолёт.", b_equip: "Установить", b_unequip: "Снять", pn_swift: ["Стриж", "Надёжный базовый истребитель"], pn_falcon: ["Сокол", "Лёгкий и быстрый перехватчик"], pn_thunder: ["Гром", "Штурмовик: больше пушек и брони"], pn_bastion: ["Бастион", "Летающая крепость"], pn_phantom: ["Фантом", "Премиум: невероятная манёвренность"], pn_valkyrie: ["Валькирия", "Премиум: мощь и скорость"], ax_side: ["Боковые пушки", "Стреляют веером в стороны"], ax_turret: ["Автотурель", "Сама целится в ближайшую тарелку"], ax_drone: ["Дрон-напарник", "Летает рядом и стреляет вперёд"], ax_shieldgen: ["Генератор щита", "Раз в 22 с восстанавливает щит"], ax_beam: ["Лучевая пушка", "Раз в 3 с прожигает всё на линии"],
+      th: ['Над облаками', 'Пустыня', 'Закат', 'Ночной рейд', 'Тундра', 'Вулкан', 'Шторм', 'Орбита'], gbn: ['Цитадель', 'Дредноут', 'Гнездо'], bn: ['Ястреб', 'Крепость', 'Скорпион', 'Улей', 'Кракен', 'Око'], coffee_ok: 'Кофе отбит!', rv_btn: "Продолжить за рекламу", rv_fail: "Реклама сейчас недоступна", sec_auxup: "Улучшение подвесного оружия", auxup_none: "Купите вспомогательное оружие, и здесь можно будет его улучшать.", axd_dmg: "Урон ×{0} · выстрел раз в {1} с", axd_sh: "Щит раз в {0} с", sec_plane: "Самолёт", sec_aux: "Вспомогательное оружие", aux_slots: "слоты {0} из {1}", pl_stats: "Стволов до {0} · подвесок {1}", pl_stats2: "Скорость {0}% · броня +{1}", spd_now: "Скорость с текущим вооружением: {0}%. Чем больше стволов и подвесок, тем медленнее самолёт.", b_equip: "Установить", b_unequip: "Снять", pn_swift: ["Стриж", "Надёжный базовый истребитель"], pn_falcon: ["Сокол", "Лёгкий и быстрый перехватчик"], pn_thunder: ["Гром", "Штурмовик: больше пушек и брони"], pn_bastion: ["Бастион", "Летающая крепость"], pn_phantom: ["Фантом", "Премиум: невероятная манёвренность"], pn_valkyrie: ["Валькирия", "Премиум: мощь и скорость"], ax_side: ["Боковые пушки", "Стреляют веером в стороны"], ax_turret: ["Автотурель", "Сама целится в ближайшую тарелку"], ax_drone: ["Дрон-напарник", "Летает рядом и стреляет вперёд"], ax_shieldgen: ["Генератор щита", "Раз в 22 с восстанавливает щит"], ax_beam: ["Лучевая пушка", "Раз в 3 с прожигает всё на линии"],
       say: ['Спасибо!', 'Я просто мимо летел', 'Отвезите меня домой', 'Где мой корабль?!', 'Мама, я лечу!', 'Ура, свобода!', 'Вы не видели мою корову?',
         'Только не в ангар!', 'Земляне, привет!', 'Я буду жаловаться', 'Это был тест-драйв', 'Хорошая посадка'],
       eek: ['Эй!', 'Ай!', 'Ну хватит!', 'Я свой!', 'Ой!'],
@@ -452,7 +477,7 @@
       sec_weapon: 'Weapon', sec_up: 'Permanent upgrades', sec_pu: 'Power-ups', sec_set: 'Settings', sec_lang: 'Language',
       last: 'Last sortie', stage_l: 'stage', score_l: 'score', coins_l: 'coins', saved_l: 'rescued', record_new: 'new record',
       b_selected: 'Selected', b_select: 'Select', b_max: 'Max', b_wear: 'Equip', b_worn: 'Equipped', b_claim: 'Claim', b_got: 'Claimed',
-      b_prog: 'In progress', b_open: 'Open', b_locked: 'Locked', b_save: 'Save', b_later: 'Later', b_tut: 'Replay the tutorial', b_go: 'Launch', b_skip: 'Skip',
+      b_prog: 'In progress', b_open: 'Open', b_locked: 'Locked', b_save: 'Save', b_later: 'Later', b_tut: 'Replay the tutorial', b_go: 'Launch', pass_t: "Battle pass · season {0}", pass_lv: "Level {0} of {1}", pass_left: "Season ends in {0}", pass_free: "Free", pass_prem: "Premium", pass_buy: "Unlock premium", pass_ok: "Premium pass unlocked!", pass_hint: "Pass points come from enemies, ground targets, stages, bosses and quests.", pass_lvl: "Pass level {0}!", col_t: "Collection: {0} of {1}", card_new: "New card: {0}", card_dup: "Duplicate card: +{0}", col_hint: "Rescued aliens and cows sometimes drop a card. Golden aliens and cows drop them more often.", col_al: "Aliens", col_cow: "Cows", col_done: "“{0}” set complete: {1}", card_names: ["Green Greeter", "Bow Bit", "Tourist Zork", "Chef Squid", "Spaceman Blu", "Skater Zip", "Dr. Three-Eye", "Baby Blip", "King Goldo", "Ace Cow", "Moonwalk Cow", "DJ Moo", "Ninja Cow", "Super Cow", "Golden Cow", "The Twins", "Ghost Boo", "Robo Rex"], mode_c: "Campaign", mode_s: "Survival", mode_d: "Daily challenge", mode_s_d: "No bosses, the world changes every 40 seconds", surv_best: "Best: {0}", mode_d_d: "Stage {0} · {1}", daily_rew: "Reward for the first stage cleared: {0}", daily_done: "Today's reward already collected", daily_got: "Daily challenge cleared: {0}", dm_fast: "fast saucers", dm_glass: "one hit, damage ×2", dm_swarm: "swarm: more enemies and coins", dm_nobonus: "no bonuses, coins ×1.5", dm_ground: "ground assault", q_ground: {"one": "Destroy {n} ground target", "other": "Destroy {n} ground targets"}, a_g100: ["Sapper", "Destroy 100 ground targets"], a_g1000: ["Earthshaker", "Destroy 1000 ground targets"], a_gb3: ["Siege breaker", "Defeat 3 ground bosses"], b_skip: 'Skip',
       s_sfx: 'Sound', s_music: 'Music', s_vib: 'Vibration', on: 'on', off: 'off',
       start_from: 'Start at stage', avail: 'up to {0}', a_m10: 'Minus 10', a_m1: 'Minus 1', a_p1: 'Plus 1', a_p10: 'Plus 10',
       hint_pu: 'Power-ups drop from destroyed saucers and last until the end of the sortie. Sometimes an alien bails out on a parachute: catch it with your plane. Saucers also abduct cows.',
@@ -494,7 +519,7 @@
       stage_up: 'STAGE', start_in: 'Starting in {0}', prep: 'Get ready', stage_n: 'Stage {0}', warn: 'Warning', warn_sub: 'A boss is coming', boss: 'Boss',
       cleared: 'Stage {0} cleared', cleared_sub: '{0}, +1 hull', go_b: 'Go!', rage: 'Rage!', flaw: 'Not a scratch!', boss_label: 'BOSS · {0}',
       down_t: 'Shot down!', down_tap: 'Tap to continue', hud_tut: 'TUTORIAL', hud_stage: 'STAGE {0}', bye: 'Bye-bye…', moo: 'Moo! +1 gem', gold: 'Golden guest! +2 gems', popw: 'POP!',
-      th: ['Above the clouds', 'Sunset', 'Night raid', 'Storm', 'Orbit'], bn: ['Hawk', 'Fortress', 'Scorpion', 'Hive', 'Kraken', 'Eye'], coffee_ok: 'Coffee saved!', rv_btn: "Continue — watch an ad", rv_fail: "Ad not available right now", sec_auxup: "Auxiliary weapon upgrades", auxup_none: "Buy an auxiliary weapon to upgrade it here.", axd_dmg: "Damage ×{0} · fires every {1} s", axd_sh: "Shield every {0} s", sec_plane: "Aircraft", sec_aux: "Auxiliary weapons", aux_slots: "slots {0} of {1}", pl_stats: "Up to {0} barrels · {1} pylons", pl_stats2: "Speed {0}% · armor +{1}", spd_now: "Speed with current loadout: {0}%. More barrels and pylons make the plane slower.", b_equip: "Mount", b_unequip: "Remove", pn_swift: ["Swift", "A reliable all-round fighter"], pn_falcon: ["Falcon", "Light, fast interceptor"], pn_thunder: ["Thunder", "Attacker: more guns and armor"], pn_bastion: ["Bastion", "A flying fortress"], pn_phantom: ["Phantom", "Premium: incredible agility"], pn_valkyrie: ["Valkyrie", "Premium: power and speed"], ax_side: ["Side cannons", "Fire outward to both sides"], ax_turret: ["Auto-turret", "Aims at the nearest saucer by itself"], ax_drone: ["Wing drone", "Flies alongside and fires ahead"], ax_shieldgen: ["Shield generator", "Restores your shield every 22 s"], ax_beam: ["Beam cannon", "Every 3 s burns through everything in line"],
+      th: ['Above the clouds', 'Desert', 'Sunset', 'Night raid', 'Tundra', 'Volcano', 'Storm', 'Orbit'], gbn: ['Citadel', 'Dreadnought', 'Nest'], bn: ['Hawk', 'Fortress', 'Scorpion', 'Hive', 'Kraken', 'Eye'], coffee_ok: 'Coffee saved!', rv_btn: "Continue — watch an ad", rv_fail: "Ad not available right now", sec_auxup: "Auxiliary weapon upgrades", auxup_none: "Buy an auxiliary weapon to upgrade it here.", axd_dmg: "Damage ×{0} · fires every {1} s", axd_sh: "Shield every {0} s", sec_plane: "Aircraft", sec_aux: "Auxiliary weapons", aux_slots: "slots {0} of {1}", pl_stats: "Up to {0} barrels · {1} pylons", pl_stats2: "Speed {0}% · armor +{1}", spd_now: "Speed with current loadout: {0}%. More barrels and pylons make the plane slower.", b_equip: "Mount", b_unequip: "Remove", pn_swift: ["Swift", "A reliable all-round fighter"], pn_falcon: ["Falcon", "Light, fast interceptor"], pn_thunder: ["Thunder", "Attacker: more guns and armor"], pn_bastion: ["Bastion", "A flying fortress"], pn_phantom: ["Phantom", "Premium: incredible agility"], pn_valkyrie: ["Valkyrie", "Premium: power and speed"], ax_side: ["Side cannons", "Fire outward to both sides"], ax_turret: ["Auto-turret", "Aims at the nearest saucer by itself"], ax_drone: ["Wing drone", "Flies alongside and fires ahead"], ax_shieldgen: ["Shield generator", "Restores your shield every 22 s"], ax_beam: ["Beam cannon", "Every 3 s burns through everything in line"],
       say: ['Thank you!', 'I was just passing by', 'Take me home', 'Where is my ship?!', 'Mom, I’m flying!', 'Free at last!', 'Have you seen my cow?',
         'Not the hangar!', 'Hello, earthlings!', 'I will file a complaint', 'It was a test drive', 'Nice landing'],
       eek: ['Hey!', 'Ouch!', 'Stop it!', 'I’m friendly!', 'Oops!'],
@@ -525,7 +550,7 @@
       sec_weapon: 'נשק', sec_up: 'שדרוגים קבועים', sec_pu: 'בונוסים בקרב', sec_set: 'הגדרות', sec_lang: 'שפה',
       last: 'גיחה אחרונה', stage_l: 'שלב', score_l: 'ניקוד', coins_l: 'מטבעות', saved_l: 'ניצלו', record_new: 'שיא חדש',
       b_selected: 'נבחר', b_select: 'בחירה', b_max: 'מקס׳', b_wear: 'הלבשה', b_worn: 'בשימוש', b_claim: 'קבלה', b_got: 'התקבל',
-      b_prog: 'בתהליך', b_open: 'פתיחה', b_locked: 'נעול', b_save: 'שמירה', b_later: 'אחר כך', b_tut: 'לעבור שוב את ההדרכה', b_go: 'המראה', b_skip: 'דילוג',
+      b_prog: 'בתהליך', b_open: 'פתיחה', b_locked: 'נעול', b_save: 'שמירה', b_later: 'אחר כך', b_tut: 'לעבור שוב את ההדרכה', b_go: 'המראה', pass_t: "כרטיס קרב · עונה {0}", pass_lv: "שלב {0} מתוך {1}", pass_left: "העונה מסתיימת בעוד {0}", pass_free: "חינם", pass_prem: "פרימיום", pass_buy: "פתיחת פרימיום", pass_ok: "כרטיס הפרימיום נפתח!", pass_hint: "נקודות כרטיס מקבלים על אויבים, מטרות קרקע, שלבים, בוסים ומשימות.", pass_lvl: "כרטיס קרב: שלב {0}!", col_t: "אוסף: {0} מתוך {1}", card_new: "קלף חדש: {0}", card_dup: "קלף כפול: +{0}", col_hint: "חייזרים ופרות שמצילים לפעמים משאירים קלף. חייזרי זהב ופרות משאירים יותר.", col_al: "חייזרים", col_cow: "פרות", col_done: "הסדרה „{0}” הושלמה: {1}", card_names: ["ירוקי המנופף", "פפיונית", "התייר זורק", "השף דיונון", "האסטרונאוט בלו", "הגולש זיפ", "ד״ר תלת-עין", "התינוק בליפ", "המלך גולדו", "פרה טייסת", "פרה אסטרונאוטית", "די-ג׳יי מו", "פרה נינג׳ה", "פרת-על", "פרת זהב", "התאומים", "רוח הרפאים בו", "רובו-רקס"], mode_c: "מערכה", mode_s: "הישרדות", mode_d: "אתגר יומי", mode_s_d: "בלי בוסים, העולם מתחלף כל 40 שניות", surv_best: "שיא: {0}", mode_d_d: "שלב {0} · {1}", daily_rew: "פרס על השלב הראשון שעוברים: {0}", daily_done: "הפרס היומי כבר נאסף", daily_got: "האתגר היומי הושלם: {0}", dm_fast: "צלחות מהירות", dm_glass: "פגיעה אחת, נזק ×2", dm_swarm: "נחיל: יותר אויבים ומטבעות", dm_nobonus: "בלי בונוסים, מטבעות ×1.5", dm_ground: "מתקפה קרקעית", q_ground: {"one": "השמידו מטרת קרקע אחת", "other": "השמידו {n} מטרות קרקע"}, a_g100: ["חבלן", "השמידו 100 מטרות קרקע"], a_g1000: ["מרעיד אדמה", "השמידו 1000 מטרות קרקע"], a_gb3: ["שובר מצור", "נצחו 3 בוסים קרקעיים"], b_skip: 'דילוג',
       s_sfx: 'צלילים', s_music: 'מוזיקה', s_vib: 'רטט', on: 'פועל', off: 'כבוי',
       start_from: 'התחלה משלב', avail: 'עד {0}', a_m10: 'מינוס 10', a_m1: 'מינוס 1', a_p1: 'פלוס 1', a_p10: 'פלוס 10',
       hint_pu: 'בונוסים נופלים מצלחות שהופלו ופועלים עד סוף הגיחה. לפעמים חייזר קופץ בצנחן: תפסו אותו עם המטוס. והצלחות גם חוטפות פרות.',
@@ -567,7 +592,7 @@
       stage_up: 'שלב', start_in: 'מתחילים בעוד {0}', prep: 'היכונו', stage_n: 'שלב {0}', warn: 'זהירות', warn_sub: 'בוס מתקרב', boss: 'בוס',
       cleared: 'שלב {0} הושלם', cleared_sub: '{0}, +1 עמידות', go_b: 'קדימה!', rage: 'זעם!', flaw: 'בלי שריטה!', boss_label: 'בוס · {0}',
       down_t: 'המטוס הופל!', down_tap: 'הקישו כדי להמשיך', hud_tut: 'הדרכה', hud_stage: 'שלב {0}', bye: 'ביי ביי…', moo: 'מוּ! +1 יהלום', gold: 'אורח זהב! +2 יהלומים', popw: 'פופ!',
-      th: ['מעל העננים', 'שקיעה', 'פשיטת לילה', 'סערה', 'מסלול'], bn: ['נץ', 'מבצר', 'עקרב', 'כוורת', 'קרקן', 'העין'], coffee_ok: 'הקפה ניצל!', rv_btn: "להמשיך – צפייה בפרסומת", rv_fail: "פרסומת לא זמינה כרגע", sec_auxup: "שדרוג נשק משני", auxup_none: "קנו נשק משני כדי לשדרג אותו כאן.", axd_dmg: "נזק ×{0} · ירי כל {1} שנ׳", axd_sh: "מגן כל {0} שנ׳", sec_plane: "מטוס", sec_aux: "נשק משני", aux_slots: "{0} מתוך {1} חריצים", pl_stats: "עד {0} קנים · {1} נקודות תלייה", pl_stats2: "מהירות {0}% · שריון +{1}", spd_now: "מהירות עם החימוש הנוכחי: {0}%. ככל שיש יותר קנים ותליות, המטוס איטי יותר.", b_equip: "התקנה", b_unequip: "הסרה", pn_swift: ["סנונית", "מטוס קרב בסיסי ואמין"], pn_falcon: ["בז", "מיירט קל ומהיר"], pn_thunder: ["רעם", "מטוס תקיפה: יותר תותחים ושריון"], pn_bastion: ["מבצר", "מבצר מעופף"], pn_phantom: ["פנטום", "פרימיום: תמרון מדהים"], pn_valkyrie: ["ולקירי", "פרימיום: עוצמה ומהירות"], ax_side: ["תותחי צד", "יורים במניפה לצדדים"], ax_turret: ["צריח אוטומטי", "מכוון לבד לצלחת הקרובה"], ax_drone: ["רחפן מלווה", "טס לצידך ויורה קדימה"], ax_shieldgen: ["מחולל מגן", "משחזר את המגן כל 22 שניות"], ax_beam: ["תותח קרן", "כל 3 שניות שורף את כל מה שבקו"],
+      th: ['מעל העננים', 'מדבר', 'שקיעה', 'פשיטת לילה', 'טונדרה', 'הר געש', 'סערה', 'מסלול'], gbn: ['המצודה', 'דרדנוט', 'הקן'], bn: ['נץ', 'מבצר', 'עקרב', 'כוורת', 'קרקן', 'העין'], coffee_ok: 'הקפה ניצל!', rv_btn: "להמשיך – צפייה בפרסומת", rv_fail: "פרסומת לא זמינה כרגע", sec_auxup: "שדרוג נשק משני", auxup_none: "קנו נשק משני כדי לשדרג אותו כאן.", axd_dmg: "נזק ×{0} · ירי כל {1} שנ׳", axd_sh: "מגן כל {0} שנ׳", sec_plane: "מטוס", sec_aux: "נשק משני", aux_slots: "{0} מתוך {1} חריצים", pl_stats: "עד {0} קנים · {1} נקודות תלייה", pl_stats2: "מהירות {0}% · שריון +{1}", spd_now: "מהירות עם החימוש הנוכחי: {0}%. ככל שיש יותר קנים ותליות, המטוס איטי יותר.", b_equip: "התקנה", b_unequip: "הסרה", pn_swift: ["סנונית", "מטוס קרב בסיסי ואמין"], pn_falcon: ["בז", "מיירט קל ומהיר"], pn_thunder: ["רעם", "מטוס תקיפה: יותר תותחים ושריון"], pn_bastion: ["מבצר", "מבצר מעופף"], pn_phantom: ["פנטום", "פרימיום: תמרון מדהים"], pn_valkyrie: ["ולקירי", "פרימיום: עוצמה ומהירות"], ax_side: ["תותחי צד", "יורים במניפה לצדדים"], ax_turret: ["צריח אוטומטי", "מכוון לבד לצלחת הקרובה"], ax_drone: ["רחפן מלווה", "טס לצידך ויורה קדימה"], ax_shieldgen: ["מחולל מגן", "משחזר את המגן כל 22 שניות"], ax_beam: ["תותח קרן", "כל 3 שניות שורף את כל מה שבקו"],
       say: ['תודה!', 'רק עברתי פה', 'קחו אותי הביתה', 'איפה החללית שלי?!', 'אמא, אני עף!', 'סוף סוף חופשי!', 'ראיתם את הפרה שלי?',
         'רק לא להאנגר!', 'שלום, בני אדם!', 'אני אגיש תלונה', 'זו הייתה נסיעת מבחן', 'נחיתה יפה'],
       eek: ['היי!', 'איי!', 'די כבר!', 'אני ידידותי!', 'אופס!'],
@@ -675,7 +700,8 @@
       cosm: { owned: {}, skin: 'std', tracer: 'std', trail: 'std', boom: 'std' },
       gift: { next: 0, day: '', n: 0, kind: '' },
       plane: 'swift', planes: { swift: true }, auxOwn: {}, auxEq: [], auxLv: {}, tested: false, rvAsk: 0,
-      tx: {}
+      tx: {}, mode: 'c', survBest: 0, dch: { day: '', best: 0, done: false },
+      pass: { sid: -1, xp: 0, prem: false, cf: {}, cp: {} }, cards: {}, sets: {}
     };
   }
   function merge(def, src) {
@@ -720,14 +746,15 @@
   function rocketCount(l) { return 1 + (l >= 4 ? 1 : 0) + (l >= 8 ? 1 : 0); }
   function rocketInt(l) { return Math.max(0.9, 2.7 - 0.2 * l); }
   function rocketDmg(l) { return 3 + 1.4 * l; }
-  function price(c0, g) { return function (l) { return Math.round(c0 * Math.pow(g, l) / 5) * 5; }; }
+  // after the base levels prices grow only 10% per level, so late upgrades stay reachable
+  function price(c0, g, base) { return function (l) { var k = base && l > base ? Math.pow(g, base) * Math.pow(1.1, l - base) : Math.pow(g, l); return Math.round(c0 * k / 5) * 5; }; }
   var UP = [
-    { id: 'guns', base: 9, max: Infinity, cost: price(1000, 1.33), desc: function (l) { return t('ud_guns', Math.min(barrelsOf(l), curPlane().cap), l * 4); } },
-    { id: 'dmg', base: 12, max: Infinity, cost: price(500, 1.27), desc: function (l) { return t('ud_dmg', dmgOf(l).toFixed(2)); } },
-    { id: 'rate', base: 15, max: Infinity, cost: price(400, 1.25), desc: function (l) { return t('ud_rate', (1000 / intervalOf(l)).toFixed(1)); } },
-    { id: 'hull', base: 12, max: Infinity, cost: price(600, 1.3), desc: function (l) { return t('ud_hull', hullOf(l)); } },
+    { id: 'guns', base: 9, max: Infinity, cost: price(1000, 1.33, 9), desc: function (l) { return t('ud_guns', Math.min(barrelsOf(l), curPlane().cap), l * 4); } },
+    { id: 'dmg', base: 12, max: Infinity, cost: price(500, 1.27, 12), desc: function (l) { return t('ud_dmg', dmgOf(l).toFixed(2)); } },
+    { id: 'rate', base: 15, max: Infinity, cost: price(400, 1.25, 15), desc: function (l) { return t('ud_rate', (1000 / intervalOf(l)).toFixed(1)); } },
+    { id: 'hull', base: 12, max: Infinity, cost: price(600, 1.3, 12), desc: function (l) { return t('ud_hull', hullOf(l)); } },
     { id: 'magnet', base: 12, max: 12, cost: price(400, 1.3), desc: function (l) { return t('ud_magnet', magOf(l)); } },
-    { id: 'rocket', base: 9, max: Infinity, cost: price(1500, 1.3), desc: function (l) { return l ? t('ud_rocket', rocketCount(l), rocketInt(l).toFixed(1), rocketDmg(l).toFixed(1)) : t('ud_rocket0'); } }
+    { id: 'rocket', base: 9, max: Infinity, cost: price(1500, 1.3, 9), desc: function (l) { return l ? t('ud_rocket', rocketCount(l), rocketInt(l).toFixed(1), rocketDmg(l).toFixed(1)) : t('ud_rocket0'); } }
   ];
   var WEAPONS = [{ id: 'blaster', cost: 0 }, { id: 'laser', cost: 7000 }, { id: 'plasma', cost: 15000 }];
   var WM = { blaster: { d: 1, r: 1 }, laser: { d: 0.6, r: 0.8 }, plasma: { d: 2.6, r: 1.7 } };
@@ -749,8 +776,11 @@
   // ================= THEMES =================
   var TH = [
     { top: '#2d6fd8', bot: '#8fd0ff', cl: '255,255,255', stars: false, gr: 'fields', ga: 0.45 },
+    { top: '#3f86d0', bot: '#f2d49c', cl: '255,244,225', stars: false, gr: 'desert', ga: 1, bright: true },
     { top: '#3a1f6a', bot: '#f08a5c', cl: '255,205,190', stars: false, gr: 'sea', ga: 0.55 },
     { top: '#03050f', bot: '#1c2f66', cl: '110,140,230', stars: false, gr: 'city', ga: 0.92 },
+    { top: '#5f82b4', bot: '#e6eef8', cl: '255,255,255', stars: false, gr: 'snow', ga: 1, bright: true },
+    { top: '#140806', bot: '#5a2010', cl: '110,80,72', stars: false, gr: 'volcano', ga: 1 },
     { top: '#12262a', bot: '#4f8a86', cl: '170,215,205', stars: false, gr: 'storm', ga: 0.6, storm: true },
     { top: '#02030a', bot: '#3a1466', cl: '190,130,255', stars: true, space: true, gr: 'space', ga: 1 }
   ];
@@ -1122,7 +1152,7 @@
     if (id === 'shieldgen') return { k: 0, iv: Math.max(B.min, B.iv * Math.pow(0.95, l)) };
     return { k: B.k * (1 + (id === 'beam' ? 0.25 : 0.2) * l), iv: Math.max(B.min, B.iv * Math.pow(0.96, l)) };
   }
-  function auxUpCost(id, l) { var ax = AUX.filter(function (x) { return x.id === id; })[0]; return Math.round(ax.c * 0.5 * Math.pow(1.32, l) / 5) * 5; }
+  function auxUpCost(id, l) { var ax = AUX.filter(function (x) { return x.id === id; })[0]; return Math.round(ax.c * 0.5 * (l > 8 ? Math.pow(1.32, 8) * Math.pow(1.1, l - 8) : Math.pow(1.32, l)) / 5) * 5; }
   function auxDesc(id, l) { var st = auxStat(id, l); return id === 'shieldgen' ? t('axd_sh', st.iv.toFixed(1)) : t('axd_dmg', (st.k / AUXB[id].k).toFixed(2), st.iv.toFixed(2)); }
   var AUXC = { side: '#ffb020', turret: '#ff6a5a', drone: '#5ad1ff', shieldgen: '#4be3a0', beam: '#d08aff' };
   var AUXSP = {};
@@ -1509,7 +1539,7 @@
   }
 
   // ================= BACKGROUND =================
-  var BG = { cur: 0, prev: -1, t: 1, clouds: [], stars: [], gy: 0, iy: 0, lt: 2, bolt: null };
+  var BG = { cur: 0, prev: -1, t: 1, clouds: [], stars: [], gy: 0, iy: 0, lt: 2, bolt: null, hold: 0 };
   var LAYER = [{ sp: 22, sc: 0.7, a: 0.35 }, { sp: 42, sc: 1, a: 0.5 }, { sp: 80, sc: 1.5, a: 0.4 }];
   for (var ci = 0; ci < 12; ci++) BG.clouds.push({ x: rnd() * W, y: rnd() * H, l: ci % 3 });
   for (var si = 0; si < 70; si++) BG.stars.push({ x: rnd() * W, y: rnd() * H, s: 0.5 + rnd() * 1.8 });
@@ -1591,8 +1621,8 @@
   }
   // painted scenery (bg/*.jpg); tiles alternate with a mirrored copy so every seam matches.
   // If an image is missing (offline file error), the procedural tile above is used instead.
-  var BGIMG = {}, BGA = { fields: 0.92, sea: 0.95, city: 1, storm: 0.95, space: 1 }, IH = W * 1260 / 720;
-  ['fields', 'sea', 'city', 'storm', 'space'].forEach(function (k) {
+  var BGIMG = {}, BGA = { fields: 0.92, sea: 0.95, city: 1, storm: 0.95, space: 1, desert: 1, snow: 1, volcano: 1 }, IH = W * 1260 / 720;
+  ['fields', 'sea', 'city', 'storm', 'space', 'desert', 'snow', 'volcano'].forEach(function (k) {
     try { var im = new Image(); im.onload = function () { if (im.naturalWidth) BGIMG[k] = im; }; im.src = 'bg/' + k + '.jpg'; } catch (e) {}
   });
   function drawGround(th, a) {
@@ -1609,7 +1639,7 @@
       }
       ctx.globalAlpha = 1; return;
     }
-    if (th.gr === 'space') return;
+    if (th.gr === 'space' || !{ fields: 1, sea: 1, city: 1, storm: 1 }[th.gr]) return;
     var c = groundTile(th.gr); ctx.globalAlpha = a * th.ga;
     for (var y = BG.gy - GTH; y < H; y += GTH) ctx.drawImage(c, 0, y, W, GTH);
     ctx.globalAlpha = 1;
@@ -1698,12 +1728,14 @@
     if (BG.t < 1) BG.t = Math.min(1, BG.t + dt / 2);
     if (BG.prev >= 0 && BG.t < 1) fillTheme(BG.prev, 1);
     fillTheme(BG.cur, BG.t);
-    BG.gy = (BG.gy + speed * 0.3 * dt) % GTH;
-    BG.iy = (BG.iy + speed * 0.3 * dt) % (2 * IH);
+    var gk = st === 'play' ? 1 - BG.hold : 1;
+    BG.gy = (BG.gy + speed * 0.3 * gk * dt) % GTH;
+    BG.iy = (BG.iy + speed * 0.3 * gk * dt) % (2 * IH);
     var pt = BG.prev >= 0 && BG.t < 1 ? TH[BG.prev] : null, ct = TH[BG.cur];
     if (pt) drawGround(pt, 1 - BG.t);
     drawGround(ct, BG.t);
     if (ct.space || (pt && pt.space)) drawSpace(dt, speed, ct.space ? BG.t : 1 - BG.t);
+    if (st === 'play' && G && G.gu) { drawGU(); if (G.boss && G.boss.gnd) drawGroundBoss(); }
     var sa = (TH[BG.cur].stars ? BG.t : 0) + (BG.prev >= 0 && TH[BG.prev].stars ? 1 - BG.t : 0);
     BG.stars.forEach(function (s) {
       s.y += s.s * speed * 0.9 * dt; if (s.y > H) { s.y = -2; s.x = rnd() * W; }
@@ -1733,6 +1765,7 @@
     { id: 'c100k', k: 'coins', v: 100000, c: 2500, g: 12 }, { id: 'pu50', k: 'bonuses', v: 50, c: 300, g: 1 }, { id: 'bomb5', k: 'bombs', v: 5, c: 150 },
     { id: 'r10', k: 'runs', v: 10, c: 150 }, { id: 'r50', k: 'runs', v: 50, c: 600, g: 3 }, { id: 'q10', k: 'quests', v: 10, c: 400, g: 3 },
     { id: 'login7', k: 'loginStreak', v: 7, c: 500, g: 5 },
+    { id: 'g100', k: 'ground', v: 100, c: 300, g: 2 }, { id: 'g1000', k: 'ground', v: 1000, c: 2000, g: 10 }, { id: 'gb3', k: 'gbosses', v: 3, c: 800, g: 5 },
     { id: 'arsenal', f: function () { return save.weapons.laser && save.weapons.plasma; }, c: 300, g: 2 },
     { id: 'mech', f: function () { return UP.some(function (u) { return save.lv[u.id] >= u.base; }); }, c: 500, g: 3 },
     { id: 'style', f: function () { return ownedCount() >= 5; }, c: 300, g: 3 }
@@ -1742,7 +1775,8 @@
   var QPOOL = [
     { id: 'kills', g: [80, 150, 250], c: 150 }, { id: 'tanks', g: [4, 8, 12], c: 200 }, { id: 'bosses', g: [1, 2, 3], c: 250, gm: 1 },
     { id: 'aliens', g: [3, 6, 10], c: 200, gm: 1 }, { id: 'coins', g: [300, 600, 1000], c: 150 }, { id: 'bonuses', g: [5, 10, 15], c: 150 },
-    { id: 'stages', g: [2, 3, 5], c: 250, gm: 1 }, { id: 'bombs', g: [1, 2, 3], c: 150 }, { id: 'cows', g: [1, 1, 2], c: 300, gm: 2 }
+    { id: 'stages', g: [2, 3, 5], c: 250, gm: 1 }, { id: 'bombs', g: [1, 2, 3], c: 150 }, { id: 'cows', g: [1, 1, 2], c: 300, gm: 2 },
+    { id: 'ground', g: [10, 20, 35], c: 200 }
   ];
   var LOGIN = [{ c: 100 }, { c: 150 }, { g: 2 }, { c: 250 }, { c: 350 }, { g: 5 }, { c: 600, g: 10 }];
 
@@ -1898,9 +1932,9 @@
     if (!api || typeof api.purchase !== 'function') return;
     BILL.api = api;
     if (typeof api.getProducts === 'function') {
-      Promise.resolve(api.getProducts(GEMPACKS.map(function (p) { return p.id; }))).then(function (list) {
+      Promise.resolve(api.getProducts(GEMPACKS.map(function (p) { return p.id; }).concat([PASS_ID]))).then(function (list) {
         (list || []).forEach(function (p) { if (p && p.id) BILL.prices[p.id] = String(p.price || '').slice(0, 16); });
-        if (st === 'hangar' && tab === 'shop') renderHangar();
+        if (st === 'hangar' && (tab === 'shop' || tab === 'rew')) renderHangar();
       }).catch(function () {});
     }
     if (st === 'hangar' && tab === 'shop') renderHangar();
@@ -1908,6 +1942,12 @@
   window.addEventListener('skystrike-billing-ready', initBilling);
   window.skyStrikeGrantPurchase = function (productId, txId) {
     var p = GEMPACKS.filter(function (x) { return x.id === productId; })[0];
+    if (productId === PASS_ID && txId) {
+      txId = String(txId); if (save.tx[txId]) return true;
+      ensurePass(); save.tx[txId] = Date.now(); save.pass.prem = true; persist();
+      sfx('buy'); showToast(t('pass_ok')); if (st === 'hangar') renderHangar();
+      return true;
+    }
     if (!p || !txId) return false;
     txId = String(txId);
     if (save.tx[txId]) return true;
@@ -1918,6 +1958,7 @@
   };
   function buyGems(id) {
     var p = GEMPACKS.filter(function (x) { return x.id === id; })[0];
+    if (id === PASS_ID && !save.pass.prem) p = { id: PASS_ID };
     if (!p || !BILL.api || BILL.busy) return;
     BILL.busy = id; renderHangar();
     function done(ok) {
@@ -2111,7 +2152,7 @@
 
   function tabRewards() {
     ensureDaily();
-    var ls = loginState(), h = '<p class="sec">' + t('login_t') + '</p><div class="days">';
+    var ls = loginState(), h = passHtml() + '<p class="sec">' + t('login_t') + '</p><div class="days">';
     var curDay = ls ? ls.day : (save.login.streak - 1) % 7;
     LOGIN.forEach(function (r0, i) {
       var r = loginReward(i), got = ls ? i < ls.day : i <= curDay, now = ls && i === ls.day;
@@ -2169,7 +2210,7 @@
     [['kills', 'st_kills'], ['bosses', 'st_bosses'], ['aliens', 'st_aliens'], ['cows', 'st_cows'], ['coins', 'st_coins'], ['runs', 'st_runs']].forEach(function (p) {
       h += '<div><b>' + fmt(s[p[0]] || 0) + '</b>' + t(p[1]) + '</div>';
     });
-    h += '</div><p class="sec">' + t('ach_count', achCount(), ACH.length) + '</p>' +
+    h += '</div>' + collectionHtml() + '<p class="sec">' + t('ach_count', achCount(), ACH.length) + '</p>' +
       (pgsApi() && pgsApi().show ? '<button class="ghost pgsbtn" data-act="pgs">Google Play Games</button>' : '') + '<div class="list">';
     ACH.forEach(function (a) {
       var got = !!save.ach[a.id], val = a.k ? Math.min(a.v, s[a.k] || 0) : (got ? 1 : 0), goal = a.k ? a.v : 1;
@@ -2199,6 +2240,101 @@
     return h;
   }
 
+  // ================= MODES: campaign, survival (endless, no bosses), daily challenge (same stage and rule for everyone today) =================
+  var DMODS = ['fast', 'glass', 'swarm', 'nobonus', 'ground'];
+  function dailyCh() { var td = today(), h = hashStr('dc' + td); return { day: td, stage: 2 + h % 5, mod: DMODS[(h >>> 4) % DMODS.length] }; }
+  function modeBest() { if (G.mode === 's') return save.survBest; if (G.mode === 'd') return save.dch.day === today() ? save.dch.best : 0; return save.best; }
+  function runMod(m) { return G && G.mode === 'd' && G.dmod === m; }
+  function modeFoot() {
+    var m = save.mode, h = '<nav class="modes" aria-label="' + esc(t('mode_c') + ' / ' + t('mode_s') + ' / ' + t('mode_d')) + '">';
+    ['c', 's', 'd'].forEach(function (k) { h += '<button class="tab' + (m === k ? ' on' : '') + '" data-act="mode:' + k + '"' + (m === k ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + t('mode_' + k) + '</button>'; });
+    h += '</nav>';
+    if (m === 's') return h + '<div class="stsel"><span>' + t('mode_s_d') + '<br>' + t('surv_best', fmt(save.survBest)) + '</span></div>';
+    if (m === 'd') {
+      var D = dailyCh(), done = save.dch.day === D.day && save.dch.done, best = save.dch.day === D.day ? save.dch.best : 0;
+      return h + '<div class="stsel"><span><b class="dmod">' + t('mode_d_d', D.stage, t('dm_' + D.mod)) + '</b><br>' +
+        (done ? t('daily_done') : t('daily_rew', rewardText(0, 5))) + (best ? ' · ' + t('surv_best', fmt(best)) : '') + '</span></div>';
+    }
+    return h;
+  }
+
+  // ================= BATTLE PASS (30-day seasons, 30 levels, free and premium tracks) =================
+  var PASS_ID = 'season_pass', PASS_LV = 30, PASS_XP = 200;
+  function seasonNow() { var d = dayNum(today()); return { id: Math.floor(d / 30), left: 30 - d % 30 }; }
+  function ensurePass() { var S = seasonNow(); if (save.pass.sid !== S.id) save.pass = { sid: S.id, xp: 0, prem: false, cf: {}, cp: {} }; return S; }
+  function passLevel() { return Math.min(PASS_LV, Math.floor(save.pass.xp / PASS_XP)); }
+  function passXP(n) {
+    if (!n || (G && G.tut)) return;
+    ensurePass(); var before = passLevel(); save.pass.xp += n;
+    var after = passLevel(); if (after > before) notify(t('pass_lvl', after), '');
+  }
+  function passReward(L, prem) {
+    if (!prem) return L % 5 === 0 ? { g: 3 } : { c: 100 + L * 20 };
+    if (L === 15) return { plane: 'phantom' };
+    if (L === 30) return { plane: 'valkyrie' };
+    return L % 3 === 0 ? { g: 15 } : { c: 300 + L * 40 };
+  }
+  function passRewHtml(r) { return r.plane ? '<span class="rew">' + esc(t('pn_' + r.plane)[0]) + '</span>' : rewHtml(r.c, r.g); }
+  function claimPass(L, prem) {
+    ensurePass();
+    var cl = prem ? save.pass.cp : save.pass.cf;
+    if (cl[L] || L > passLevel() || (prem && !save.pass.prem)) return;
+    var r = passReward(L, prem); cl[L] = 1;
+    if (r.plane) {
+      if (save.planes[r.plane]) { var pl = PLANES.filter(function (x) { return x.id === r.plane; })[0]; r = { g: Math.round((pl ? pl.g : 600) / 4) }; }
+      else { save.planes[r.plane] = true; showToast(t('pn_' + r.plane)[0]); }
+    }
+    if (r.c || r.g) { grant(r.c, r.g); showToast(rewardText(r.c, r.g)); }
+    persist(); sfx('buy'); renderHangar();
+  }
+  function passHtml() {
+    var S = ensurePass(), L = passLevel(), xp = save.pass.xp, cur = L >= PASS_LV ? PASS_XP : xp - L * PASS_XP, price = BILL.prices[PASS_ID];
+    var h = '<p class="sec">' + t('pass_t', S.id - 692) + '</p><div class="pass"><div class="phd"><b>' + t('pass_lv', L, PASS_LV) + '</b><span>' + t('pass_left', nw(S.left, 'daysN')) + '</span></div>' +
+      '<div class="bar"><i style="width:' + Math.round(cur / PASS_XP * 100) + '%"></i></div>';
+    if (!save.pass.prem) h += '<button class="buy gem pbuy" data-act="gp:' + PASS_ID + '"' + (!BILL.api || BILL.busy ? ' disabled' : '') + '>' + t('pass_buy') + ' · ' + (!BILL.api ? 'Google Play' : BILL.busy === PASS_ID ? t('gp_wait') : esc(price || t('gp_buy'))) + '</button>';
+    h += '<div class="prow ph"><span></span><span>' + t('pass_free') + '</span><span>' + t('pass_prem') + '</span></div>';
+    for (var i = 1; i <= PASS_LV; i++) {
+      var got = i <= L, cf = save.pass.cf[i], cp = save.pass.cp[i];
+      h += '<div class="prow' + (got ? ' got' : '') + '"><b>' + i + '</b>' +
+        '<button class="pc' + (cf ? ' done' : got ? ' ready' : '') + '" data-act="pf:' + i + '"' + (cf || !got ? ' disabled' : '') + '>' + passRewHtml(passReward(i, false)) + '</button>' +
+        '<button class="pc prem' + (cp ? ' done' : got && save.pass.prem ? ' ready' : '') + (save.pass.prem ? '' : ' lockd') + '" data-act="pp:' + i + '"' + (cp || !got || !save.pass.prem ? ' disabled' : '') + '>' + passRewHtml(passReward(i, true)) + '</button></div>';
+    }
+    return h + '</div><p class="hint">' + t('pass_hint') + '</p>';
+  }
+
+  // ================= COLLECTION (cards dropped by rescued aliens and cows) =================
+  // index = position in cards.png (6 x 3 cells of 128 px); k: a = alien, c = cow; r: rarity 0 common .. 3 legendary
+  var CARDS = [[0, 'a'], [0, 'a'], [0, 'a'], [1, 'a'], [1, 'a'], [0, 'a'], [1, 'a'], [2, 'a'], [3, 'a'],
+    [0, 'c'], [1, 'c'], [1, 'c'], [2, 'c'], [2, 'c'], [3, 'c'], [1, 'a'], [2, 'a'], [0, 'a']].map(function (x, i) { return { i: i, r: x[0], k: x[1] }; });
+  var RARW = [10, 4, 1.5, 0.5], DUPC = [30, 80, 200, 500], SETG = { a: 50, c: 30 };
+  function cardName(i) { var n = t('card_names'); return (n && n[i]) || '#' + (i + 1); }
+  function cardCount() { return CARDS.filter(function (c) { return save.cards[c.i]; }).length; }
+  function maybeCard(kind, x, y) {
+    if (G && G.tut) return;
+    var ch = kind === 'gold' ? 0.6 : kind === 'cow' ? 0.35 : 0.1;
+    if (rnd() >= ch) return;
+    var k = kind === 'cow' ? 'c' : 'a', pool = CARDS.filter(function (c) { return c.k === k; }), tot = 0;
+    pool.forEach(function (c) { tot += RARW[c.r] * (kind === 'gold' && c.r ? 3 : 1); });
+    var r = rnd() * tot, card = pool[0];
+    for (var j = 0; j < pool.length; j++) { r -= RARW[pool[j].r] * (kind === 'gold' && pool[j].r ? 3 : 1); if (r <= 0) { card = pool[j]; break; } }
+    if (save.cards[card.i]) { save.cards[card.i]++; G.coins += DUPC[card.r]; pop(x, y - 34, t('card_dup', DUPC[card.r]), '#ffd36a'); return; }
+    save.cards[card.i] = 1; notify(t('card_new', cardName(card.i)), ''); pop(x, y - 34, cardName(card.i), '#ffe9a0');
+    ['a', 'c'].forEach(function (sk) {
+      if (save.sets[sk]) return;
+      if (CARDS.every(function (c) { return c.k !== sk || save.cards[c.i]; })) { save.sets[sk] = 1; grant(0, SETG[sk]); notify(t('col_done', t(sk === 'a' ? 'col_al' : 'col_cow'), rewardText(0, SETG[sk])), ''); }
+    });
+    persist();
+  }
+  function collectionHtml() {
+    var h = '<p class="sec">' + t('col_t', cardCount(), CARDS.length) + '</p><div class="cards">';
+    CARDS.forEach(function (c) {
+      var own = !!save.cards[c.i], x = (c.i % 6) * 20, y = Math.floor(c.i / 6) * 50;
+      h += '<div class="ccard r' + c.r + (own ? '' : ' lock') + '"' + (own ? ' title="' + esc(cardName(c.i)) + '"' : '') + '><i style="background-position:' + x + '% ' + y + '%"></i>' +
+        '<span>' + (own ? esc(cardName(c.i)) + (save.cards[c.i] > 1 ? ' ×' + save.cards[c.i] : '') : '?') + '</span></div>';
+    });
+    return h + '</div><p class="hint">' + t('col_hint') + '</p>';
+  }
+
   function renderHangar(keepScroll) {
     var sc = hangar.scrollTop;
     save.startStage = clamp(save.startStage, 1, maxStart());
@@ -2216,7 +2352,8 @@
     h += '</nav></div><div class="list">';
     h += tab === 'rew' ? tabRewards() : tab === 'shop' ? tabShop() : tab === 'ach' ? tabAch() : tab === 'rec' ? tabRec() : tabHangar();
     var mx = maxStart(), s = save.startStage;
-    h += '</div><div class="foot"><div class="stsel"><span>' + t('start_from') + '<br>(' + t('avail', mx) + ')</span><div class="ctl">' +
+    if (save.tut && save.mode !== 'c') h += '</div><div class="foot">' + modeFoot() + '<button class="go" id="go">' + t('b_go') + '</button></div>';
+    else h += '</div><div class="foot">' + (save.tut ? modeFoot() || '' : '') + '<div class="stsel"><span>' + t('start_from') + '<br>(' + t('avail', mx) + ')</span><div class="ctl">' +
       '<button data-act="s-10"' + (s <= 1 ? ' disabled' : '') + ' aria-label="' + esc(t('a_m10')) + '">−10</button><button data-act="s-1"' + (s <= 1 ? ' disabled' : '') + ' aria-label="' + esc(t('a_m1')) + '">−</button>' +
       '<b>' + s + '</b>' +
       '<button data-act="s+1"' + (s >= mx ? ' disabled' : '') + ' aria-label="' + esc(t('a_p1')) + '">+</button><button data-act="s+10"' + (s >= mx ? ' disabled' : '') + ' aria-label="' + esc(t('a_p10')) + '">+10</button></div></div>' +
@@ -2373,6 +2510,7 @@
     var mx = maxStart();
     if (act.indexOf('tab:') === 0) { tab = act.slice(4); sfx('ui'); renderHangar(false); return; }
     if (act.indexOf('lang:') === 0) { var nl = act.slice(5); if (LANG_CODES.indexOf(nl) >= 0) { save.lang = nl; persist(); applyLang(); renderHangar(); rerenderModal(); sfx('ui'); } return; }
+    if (act.indexOf('mode:') === 0) { var md = act.slice(5); if (md === 'c' || md === 's' || md === 'd') { save.mode = md; persist(); sfx('ui'); renderHangar(); } return; }
     if (act === 'mclose') { modal.hidden = true; modalKind = ''; updateGiftButton(); return; }
     if (act === 'settings') { sfx('ui'); showSettings(); return; }
     if (act === 'gift') { sfx('ui'); showGift(); return; }
@@ -2395,10 +2533,11 @@
     var parts = act.split(':'), kind = parts[0];
     if (act === 'test' || kind === 'tst') { if (TEST.on) testAct(act); return; }
     if (kind === 'gp') { buyGems(parts[1]); return; }
+    if (kind === 'pf' || kind === 'pp') { claimPass(+parts[1], kind === 'pp'); return; }
     if (kind === 'q') {
       var q = save.daily.q[+parts[1]];
       if (!q || q.claimed || q.prog < q.goal) return;
-      q.claimed = true; grant(q.c, q.gm); stat('quests', 1); persist(); sfx('buy'); showToast(t('t_quest', rewardText(q.c, q.gm))); renderHangar(); return;
+      q.claimed = true; grant(q.c, q.gm); stat('quests', 1); passXP(30); persist(); sfx('buy'); showToast(t('t_quest', rewardText(q.c, q.gm))); renderHangar(); return;
     }
     if (kind === 'pl') {
       var pl = planeOf(parts[1]); if (pl.id !== parts[1]) return;
@@ -2465,25 +2604,27 @@
   var SKIP = { x: W - 104, y: 78, w: 92, h: 28 };
 
   function stageDur() { return Math.min(46, 30 + G.stage * 2); }
+  function coinMul() { var s = G.stage; return (1.2 + (s - 1) * 0.25) * (s > 10 ? Math.pow(1.025, s - 10) : 1) * (runMod('nobonus') ? 1.5 : runMod('swarm') ? 1.3 : 1); }
   function diff() { return (G.stage - 1) + Math.min(1, G.stT / G.dur); }
   function banner(title, sub, dur) { G.banner = { title: title, sub: sub, t: dur, max: dur }; }
   function pop(x, y, txt, c) { G.pop.push({ x: x, y: y, t: 1.2, txt: txt, c: c || '#ffffff' }); }
   function enterBreak(dur) { G.phase = 'break'; G.pt = dur; G.ptMax = dur; G.cnt = 99; G.eb = []; }
   function themeOf(stage) { return (stage - 1) % TH.length; }
-  function reachStage() { if (G.stage > save.bestStage) { save.bestStage = G.stage; var g = pgsApi(); if (g && g.score && !save.tested) try { g.score('stage', save.bestStage); } catch (e) {} } statMax('maxStage', G.stage); }
+  function reachStage() { if (G.mode === 's') return; if (G.stage > save.bestStage) { save.bestStage = G.stage; var g = pgsApi(); if (g && g.score && !save.tested) try { g.score('stage', save.bestStage); } catch (e) {} } statMax('maxStage', G.stage); }
 
   function startRun() {
-    var hp = hullOf(save.lv.hull) + curPlane().hp;
+    var hp = hullOf(save.lv.hull) + curPlane().hp, mode = save.tut ? save.mode || 'c' : 'c', DC = dailyCh();
+    if (mode === 'd' && DC.mod === 'glass') hp = 1;
     G = { t: 0, score: 0, coins: 0, hp: hp, maxhp: hp, inv: 0, px: W / 2, py: H - 110, tx: W / 2, ty: H - 110,
-      fire: 0, mf: 1, spawn: 1.2, en: [], pb: [], ms: [], eb: [], co: [], pu: [], al: [], fx: [], fx2: [], tp: [], pop: [], toasts: [], lz: [], cracks: [],
+      fire: 0, mf: 1, spawn: 1.2, en: [], pb: [], ms: [], eb: [], co: [], pu: [], al: [], fx: [], fx2: [], tp: [], pop: [], toasts: [], lz: [], cracks: [], gu: [], gsp: 2.5,
       shake: 0, flash: 0, bi: 0, trT: 0, aliens: 0,
-      stage: clamp(save.startStage, 1, maxStart()), stT: 0, phase: 'break', pt: 0, ptMax: 0, cnt: 99, boss: null, bossHit: false,
+      mode: mode, dmod: mode === 'd' ? DC.mod : '', stage: mode === 's' ? 1 : mode === 'd' ? DC.stage : clamp(save.startStage, 1, maxStart()), stT: 0, phase: 'break', pt: 0, ptMax: 0, cnt: 99, boss: null, bossHit: false,
       bonus: { guns: 0, dmg: 0, rate: 0 }, shield: false, banner: null, kills: 0, tut: null };
-    G.dur = stageDur();
+    G.dur = G.mode === 's' ? 40 : stageDur();
     G.mts = mountsOf(curPlane());
     G.aux = save.auxEq.slice(0, curPlane().aux).map(function (id, i) { return { id: id, t: id === 'shieldgen' ? 8 : 0.6 + i * 0.25, m: FRAMES[curPlane().fr].pyl[i] || [0, 16], ph: i * 2 }; });
     G.beams = [];
-    setTheme(themeOf(G.stage), true);
+    setTheme(themeOf(G.stage), true); BG.hold = 0;
     SP.player = skinSprite(save.cosm.skin);
     if (!save.tut && G.stage === 1) startTutorial(); else { reachStage(); enterBreak(3.4); }
     stat('runs', 1);
@@ -2493,14 +2634,24 @@
   }
 
   function gameOver(quiet) {
-    var rec = G.score > save.best;
-    if (rec) save.best = G.score;
+    var rec = false, pg = pgsApi();
     save.coins += G.coins;
-    save.records.push({ s: G.score, st: G.stage, d: today() });
-    save.records.sort(function (a, b) { return b.s - a.s; });
-    save.records = save.records.slice(0, 10);
+    if (G.mode === 's') {
+      rec = G.score > save.survBest; if (rec) save.survBest = G.score;
+      if (pg && pg.score && !save.tested && G.score > 0) try { pg.score('surv', G.score); } catch (e) {}
+    } else if (G.mode === 'd') {
+      var DC = dailyCh(); if (save.dch.day !== DC.day) save.dch = { day: DC.day, best: 0, done: false };
+      rec = G.score > save.dch.best; if (rec) save.dch.best = G.score;
+      if (pg && pg.score && !save.tested && G.score > 0) try { pg.score('daily', G.score); } catch (e) {}
+    } else {
+      rec = G.score > save.best;
+      if (rec) save.best = G.score;
+      save.records.push({ s: G.score, st: G.stage, d: today() });
+      save.records.sort(function (a, b) { return b.s - a.s; });
+      save.records = save.records.slice(0, 10);
+    }
     persist();
-    submitShared(G.score, G.stage);
+    if (G.mode === 'c') submitShared(G.score, G.stage);
     last = { score: G.score, coins: G.coins, stage: G.stage, record: rec, aliens: G.aliens };
     musicStop();
     if (!quiet) { sfx('over'); vib([120, 60, 200]); }
@@ -2594,7 +2745,7 @@
 
   // ================= PLAYER =================
   function barrels() { return Math.min(9, Math.min(barrelsOf(save.lv.guns), curPlane().cap) + G.bonus.guns); }
-  function dmgNow() { return (dmgOf(save.lv.dmg) + G.bonus.dmg * 0.6) * (1 + 0.04 * save.lv.guns) * WM[save.weapon].d; }
+  function dmgNow() { return (dmgOf(save.lv.dmg) + G.bonus.dmg * 0.6) * (1 + 0.04 * save.lv.guns) * WM[save.weapon].d * (runMod('glass') ? 2 : 1); }
   function intervalNow() { return Math.max(60, intervalOf(save.lv.rate) * Math.pow(0.86, G.bonus.rate) * WM[save.weapon].r); }
 
   function shoot() {
@@ -2667,11 +2818,13 @@
       if (d < bd) { bd = d; best = e; }
     });
     if (G.boss && G.boss.ready) { var b = G.boss, dx2 = b.x - m.x, dy2 = b.y - m.y; if (dx2 * dx2 + dy2 * dy2 < bd) best = b; }
+    if (!best) G.gu.forEach(function (u) { if (u.dead || u.sub || u.y < 0 || u.y > m.y) return; var dx = u.x - m.x, dy = u.y - m.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = u; } });
     return best;
   }
   function missileBlast(m, tgt) {
     m.dead = true;
     if (tgt === G.boss) damageBoss(m.d);
+    else if (tgt && tgt.D) damageGround(tgt, m.d);
     else if (tgt && tgt.hp > 0) {
       if (tgt.shp > 0) { tgt.shp -= m.d * 1.5; tgt.sht = 0.12; if (tgt.shp <= 0) shieldPop(tgt); }
       else { tgt.hp -= m.d; tgt.hit = 0.08; if (tgt.hp <= 0) killEnemy(tgt); }
@@ -2699,8 +2852,8 @@
     for (var i = 0; i < o.length; i++) { r -= o[i][1]; if (r <= 0) return o[i][0]; }
     return 'bomb';
   }
-  function dropBonus(x, y) { G.pu.push({ x: x, y: y, k: pickBonus(), ph: rnd() * 6 }); }
-  var DROP = { scout: 0.05, zig: 0.08, ace: 0.13, tank: 0.55, kami: 0.06, shield: 0.12, mother: 0.6, drone: 0.02 };
+  function dropBonus(x, y) { if (runMod('nobonus')) return; G.pu.push({ x: x, y: y, k: pickBonus(), ph: rnd() * 6 }); }
+  var DROP = { scout: 0.02, zig: 0.03, ace: 0.05, tank: 0.22, kami: 0.025, shield: 0.05, mother: 0.25, drone: 0.008 };
   function applyBonus(k) {
     var B = G.bonus;
     if (k === 'gun') B.guns++; else if (k === 'dmg') B.dmg++; else if (k === 'rate') B.rate++;
@@ -2718,6 +2871,7 @@
     var d = 10 + G.stage * 6;
     G.en.forEach(function (e) { if (e.hp > 0) { e.hp -= d; e.hit = 0.1; if (e.hp <= 0) killEnemy(e); } });
     if (G.boss && G.boss.ready) damageBoss(G.boss.max * 0.06);
+    G.gu.forEach(function (u) { if (!u.dead && u.y > -10) damageGround(u, d); });
     stat('bombs', 1);
   }
 
@@ -2737,6 +2891,7 @@
       pop(a.x, a.y - 20, pick(t('say')), '#9cff7a'); sfx('save');
       if (G.tut) G.tut.got = true; else { stat('aliens', 1); G.aliens++; }
     }
+    maybeCard(a.kind, a.x, a.y);
     for (i = 0; i < 10; i++) G.fx.push({ k: 's', x: a.x, y: a.y, vx: (rnd() - 0.5) * 160, vy: (rnd() - 0.5) * 160, life: 0.5, max: 0.5, c: a.kind === 'cow' ? '#ffffff' : '#9cff7a', r: 2 });
     vib(25);
   }
@@ -2754,6 +2909,7 @@
     else if (type === 'drone') { e.r = 9; e.hp = Math.max(0.6, 0.5 * m); e.vy = 105 * sp; e.pts = 5; e.coin = 1; }
     else { e.r = 30; e.hp = 9 * m; e.vy = 38 * sp; e.pts = 80; e.coin = 6; }
     e.hp0 = e.hp;
+    if (runMod('fast')) e.vy *= 1.3;
     G.en.push(e);
     return e;
   }
@@ -2908,7 +3064,7 @@
   // The plane is shot down: wreck falls, then a "shot down" message, then back to the hangar
   function shotDown() {
     if (G.down) return;
-    G.down = { t: 0, x: G.px, y: G.py, vx: (G.px < W / 2 ? 1 : -1) * 45, vy: -40, rot: 0, nb: 0.12, rec: G.score > save.best && G.score > 0 };
+    G.down = { t: 0, x: G.px, y: G.py, vx: (G.px < W / 2 ? 1 : -1) * 45, vy: -40, rot: 0, nb: 0.12, rec: G.score > modeBest() && G.score > 0 };
     G.inv = 99; G.shield = false; G.shake = 0.7; G.flash = 0.45; G.banner = null; G.toasts = []; ptr = null;
     boom(G.px, G.py, 40, '#ffd36a', true); boom(G.px, G.py, 24, '#ff5d6c', true);
     musicStop(); sfx('over'); vib([120, 60, 200]);
@@ -2961,13 +3117,215 @@
     debris(e.x, e.y, e.type, bigE);
     sfx('boom', bigE);
     if (bigE) vib(30);
-    var n = e.type === 'tank' ? 3 : e.type === 'mother' ? 4 : 1, v = Math.max(1, Math.round(e.coin / n * (1.2 + (G.stage - 1) * 0.25)));
+    var n = e.type === 'tank' ? 3 : e.type === 'mother' ? 4 : 1, v = Math.max(1, Math.round(e.coin / n * coinMul()));
     for (var i = 0; i < n; i++) G.co.push({ x: e.x + (i - (n - 1) / 2) * 10, y: e.y, v: v });
     if (G.tut) { G.tut.kills++; return; }
-    stat('kills', 1); if (e.type === 'tank' || e.type === 'mother') stat('tanks', 1);
+    stat('kills', 1); passXP(e.type === 'tank' || e.type === 'mother' ? 3 : 1); if (e.type === 'tank' || e.type === 'mother') stat('tanks', 1);
     if (rnd() < DROP[e.type]) dropBonus(e.x, e.y);
     var ac = e.type === 'tank' ? 0.3 : e.type === 'mother' ? 0.35 : e.type === 'drone' ? 0 : e.type === 'ace' || e.type === 'shield' ? 0.12 : 0.07;
     if (rnd() < ac) { var r = rnd(); spawnAlien(e.x, e.y, r < 0.1 ? 'cow' : r < 0.14 ? 'gold' : 'alien'); }
+  }
+
+  // ================= GROUND TARGETS (tanks, AA guns, ships, alien posts far below) =================
+  // Sprites come from gu.png (an atlas). They scroll with the painted ground; if the atlas is missing they simply never appear.
+  var GUIMG = null;
+  try { GUIMG = new Image(); GUIMG.onerror = function () { GUIMG = null; }; GUIMG.src = 'gu.png'; } catch (e) { GUIMG = null; }
+  var GUR = {"tank": [0, 0, 72, 128], "aa": [74, 0, 111, 128], "sam": [187, 0, 64, 128], "radar": [253, 0, 102, 128], "bunker": [357, 0, 125, 128], "fuel": [484, 0, 128, 126], "truck": [614, 0, 68, 128], "crates": [0, 130, 128, 126], "hangar": [130, 130, 104, 128], "boat": [236, 130, 46, 128], "destroyer": [284, 130, 27, 128], "sub": [313, 130, 33, 128], "rig": [348, 130, 128, 89], "cargo": [478, 130, 43, 128], "buoy": [523, 130, 128, 126], "aturret": [653, 130, 100, 128], "apylon": [0, 260, 72, 128], "apod": [74, 260, 128, 102]};
+  // sz: on-screen length; mv: own speed down the screen; face 1 = drives down the screen, 'aim'/'aimd' = turns to the player
+  var GUD = {
+    tank: { sz: 40, hp: 3, mv: 16, face: 1, fire: 2.6, shot: 'aim', pts: 40, coin: 3 },
+    aa: { sz: 40, hp: 4, face: 'aim', fire: 2.2, shot: 'twin', pts: 50, coin: 3 },
+    sam: { sz: 43, hp: 4, mv: 12, face: 1, fire: 4, shot: 'msl', pts: 60, coin: 4 },
+    truck: { sz: 35, hp: 2, mv: 30, face: 1, pts: 30, coin: 4, drop: 0.12 },
+    radar: { sz: 46, hp: 5, pts: 70, coin: 5 },
+    bunker: { sz: 40, hp: 7, fire: 3, shot: 'burst3', pts: 80, coin: 5 },
+    fuel: { sz: 46, hp: 4, pts: 60, coin: 6, blast: 1 },
+    crates: { sz: 40, hp: 3, pts: 40, coin: 8, drop: 0.2 },
+    hangar: { sz: 51, hp: 8, pts: 100, coin: 8, bar: 1 },
+    boat: { sz: 40, hp: 2, mv: 38, face: 1, fire: 2.4, shot: 'aim', pts: 40, coin: 3 },
+    destroyer: { sz: 81, hp: 12, mv: 8, face: 1, fire: 2.2, shot: 'twin2', pts: 150, coin: 10, bar: 1 },
+    sub: { sz: 54, hp: 5, mv: 14, face: 1, fire: 3.5, shot: 'msl', pts: 90, coin: 6, dive: 1 },
+    cargo: { sz: 73, hp: 8, mv: 10, face: 1, pts: 80, coin: 12, drop: 0.2, bar: 1 },
+    rig: { sz: 65, hp: 10, pts: 120, coin: 10, bar: 1 },
+    buoy: { sz: 30, hp: 3, fire: 3.4, shot: 'ring', pts: 50, coin: 3 },
+    aturret: { sz: 40, hp: 5, face: 'aimd', fire: 2, shot: 'aim', pts: 70, coin: 4 },
+    apylon: { sz: 46, hp: 6, fire: 4, shot: 'ring', pts: 80, coin: 5 },
+    apod: { sz: 40, hp: 4, pts: 60, coin: 4, pods: 1 }
+  };
+  var GUPOOL = {
+    fields: [['tank', 5], ['aa', 3], ['truck', 4], ['sam', 2], ['radar', 2], ['bunker', 2], ['fuel', 3], ['crates', 3], ['hangar', 1], ['apod', 1]],
+    sea: [['boat', 6], ['destroyer', 2], ['sub', 2], ['cargo', 2], ['rig', 1], ['buoy', 3]],
+    city: [['aa', 4], ['sam', 3], ['tank', 3], ['truck', 3], ['radar', 2], ['bunker', 2], ['fuel', 2], ['hangar', 1], ['aturret', 1]],
+    storm: [['boat', 4], ['destroyer', 3], ['sub', 3], ['cargo', 1], ['rig', 2], ['buoy', 3]],
+    space: [['aturret', 5], ['apylon', 3], ['apod', 3]],
+    desert: [['tank', 5], ['sam', 3], ['truck', 4], ['fuel', 3], ['bunker', 3], ['crates', 2], ['radar', 2], ['aa', 2], ['apod', 1]],
+    snow: [['tank', 4], ['aa', 3], ['truck', 3], ['radar', 3], ['bunker', 3], ['hangar', 2], ['fuel', 2], ['crates', 2]],
+    volcano: [['aturret', 4], ['apylon', 3], ['apod', 3], ['tank', 2], ['aa', 2], ['bunker', 1]]
+  };
+  var GSPD = 21; // the painted ground scrolls at 0.3 of the play speed (70)
+  function spawnGround() {
+    var pool = GUPOOL[TH[BG.cur].gr];
+    if (!pool || !GUIMG || !GUIMG.naturalWidth) return;
+    var tot = 0, i; pool.forEach(function (q) { tot += q[1]; });
+    var r = rnd() * tot, type = pool[0][0];
+    for (i = 0; i < pool.length; i++) { r -= pool[i][1]; if (r <= 0) { type = pool[i][0]; break; } }
+    var D = GUD[type], R = GUR[type], w = R[3] >= R[2] ? D.sz * R[2] / R[3] : D.sz, h = R[3] >= R[2] ? D.sz : D.sz * R[3] / R[2];
+    var x = 0, tries = 0, half = Math.max(w, h) / 2 + 6;
+    do { x = half + rnd() * (W - 2 * half); tries++; }
+    while (tries < 8 && G.gu.some(function (o) { return Math.abs(o.x - x) < (Math.max(o.w, o.h) + Math.max(w, h)) / 2 + 4 && o.y < 70; }));
+    var s = G.stage, m = (1 + (s - 1) * 0.7) * Math.pow(1.05, s - 1);
+    G.gu.push({ type: type, D: D, w: w, h: h, x: x, y: -h, hp: D.hp * m, hp0: D.hp * m, fire: (D.fire || 0) * (0.5 + rnd() * 0.6),
+      hit: 0, dead: false, ang: D.face === 1 ? Math.PI : 0, ph: rnd() * 6, sa: 1, sub: false });
+  }
+  function groundShoot(u) {
+    var s = G.stage, a = Math.atan2(G.py - u.y, G.px - u.x), v = Math.min(260, 120 + s * 8), k = u.D.shot;
+    if (k === 'msl' && s >= 3) enemyMissile(u.x, u.y);
+    else if (k === 'twin') [-0.07, 0.07].forEach(function (o) { ebp(u.x, u.y, Math.cos(a + o) * v * 1.1, Math.sin(a + o) * v * 1.1); });
+    else if (k === 'twin2') [-0.3, 0.3].forEach(function (o) { var yy = u.y + o * u.h, aa = Math.atan2(G.py - yy, G.px - u.x); ebp(u.x, yy, Math.cos(aa) * v, Math.sin(aa) * v); });
+    else if (k === 'burst3') [-0.18, 0, 0.18].forEach(function (o) { ebp(u.x, u.y, Math.cos(a + o) * v, Math.sin(a + o) * v); });
+    else if (k === 'ring') burst(u.x, u.y, s >= 4 ? 8 : 6, 95, 0);
+    else ebp(u.x, u.y, Math.cos(a) * v, Math.sin(a) * v);
+    G.fx.push({ k: 'r', x: u.x, y: u.y, life: 0.18, max: 0.18, mx: 10, c: '#ffd36a' });
+  }
+  function groundLogic(dt) {
+    var fireOK = G.phase === 'wave' || G.phase === 'warn' || G.phase === 'boss';
+    G.gu.forEach(function (u) {
+      var D = u.D;
+      u.y += (GSPD * (1 - BG.hold) + (u.dead ? 0 : (D.mv || 0))) * dt; u.ph += dt;
+      if (u.hit > 0) u.hit -= dt;
+      if (u.dead) { if (rnd() < dt * 2.5) smoke(u.x + (rnd() - 0.5) * u.w * 0.5, u.y, 3 + rnd() * 3); return; }
+      if (D.face === 'aim') u.ang = Math.atan2(G.py - u.y, G.px - u.x) + Math.PI / 2;
+      else if (D.face === 'aimd') u.ang = Math.atan2(G.py - u.y, G.px - u.x) - Math.PI / 2;
+      if (D.dive) { u.sub = Math.sin(u.ph * 0.7) < -0.3; u.sa += ((u.sub ? 0.28 : 1) - u.sa) * Math.min(1, dt * 3); }
+      if (D.fire && fireOK && !u.sub && u.y > 10 && u.y < G.py - 90) {
+        u.fire -= dt;
+        if (u.fire <= 0) { u.fire = D.fire * Math.max(0.5, 1 - (G.stage - 1) * 0.05) * (0.85 + rnd() * 0.3); groundShoot(u); }
+      }
+    });
+    G.gu = G.gu.filter(function (u) { return u.y - Math.max(u.w, u.h) / 2 < H + 10; });
+  }
+  function damageGround(u, d) {
+    if (u.dead) return;
+    u.hp -= d; u.hit = 0.08;
+    if (u.hp <= 0) killGround(u);
+  }
+  function killGround(u) {
+    if (u.dead) return;
+    var D = u.D, big = D.sz >= 54 || !!D.blast, i;
+    u.dead = true; u.hp = 0; u.sa = 1;
+    G.score += D.pts;
+    killBoom(u.x, u.y, big); sfx('boom', big); if (big) vib(30);
+    G.fx.push({ k: 'r', x: u.x, y: u.y, life: 0.4, max: 0.4, mx: D.sz, c: '#ffb060' });
+    var n = Math.min(4, 1 + Math.floor(D.coin / 4)), v = Math.max(1, Math.round(D.coin / n * coinMul()));
+    for (i = 0; i < n; i++) G.co.push({ x: u.x + (i - (n - 1) / 2) * 10, y: u.y, v: v });
+    if (D.blast) {
+      G.shake = Math.max(G.shake, 0.3); boom(u.x, u.y, 24, '#ffcf6a', true);
+      G.gu.forEach(function (o) { if (o !== u && !o.dead && Math.abs(o.x - u.x) < 80 && Math.abs(o.y - u.y) < 80) damageGround(o, o.hp0 * 0.8 + 1); });
+    }
+    if (D.pods) { var k = rnd() < 0.4 ? 2 : 1; for (i = 0; i < k; i++) spawnAlien(u.x + (i - (k - 1) / 2) * 22, u.y, rnd() < 0.15 ? 'gold' : 'alien'); }
+    if (D.drop && rnd() < D.drop) dropBonus(u.x, u.y);
+    if (!G.tut) { stat('ground', 1); passXP(2); }
+  }
+  function groundHits() {
+    if (!G.gu.length) return;
+    G.pb.forEach(function (b) {
+      if (b.y < -100) return;
+      for (var i = 0; i < G.gu.length; i++) {
+        var u = G.gu[i];
+        if (u.dead || u.sub || u.y < -u.h / 2) continue;
+        if (b.hit && b.hit.indexOf(u) >= 0) continue;
+        if (Math.abs(b.x - u.x) < u.w * 0.42 + b.r && Math.abs(b.y - u.y) < u.h * 0.42 + b.r) {
+          damageGround(u, b.d); sfx('hit'); hitSpark(b.x, b.y);
+          if (b.pl > 0) { b.pl--; (b.hit = b.hit || []).push(u); } else { b.y = -999; break; }
+        }
+      }
+    });
+  }
+  var GUC = {};
+  function guTint(type, kind) {
+    var key = type + kind;
+    if (GUC[key]) return GUC[key];
+    var r = GUR[type], c = document.createElement('canvas'); c.width = r[2]; c.height = r[3];
+    var x = c.getContext('2d'); x.drawImage(GUIMG, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
+    x.globalCompositeOperation = 'source-atop';
+    x.fillStyle = kind === 'wreck' ? 'rgba(30,20,14,.74)' : kind === 'shadow' ? 'rgba(0,0,0,1)' : 'rgba(12,18,48,.22)';
+    x.fillRect(0, 0, r[2], r[3]);
+    return (GUC[key] = c);
+  }
+  function drawGU() {
+    if (!GUIMG || !GUIMG.naturalWidth || !G || !G.gu || !G.gu.length) return;
+    var night = TH[BG.cur].gr === 'city';
+    G.gu.forEach(function (u) {
+      var r = GUR[u.type], w = u.w, h = u.h;
+      if (u.dead) { ctx.fillStyle = 'rgba(20,12,8,.35)'; ctx.beginPath(); ctx.ellipse(u.x, u.y, w * 0.55 + 4, h * 0.45 + 3, 0, 0, TAU); ctx.fill(); }
+      if (!u.dead && !u.sub) {
+        ctx.save(); ctx.translate(u.x + 3, u.y + 4); ctx.rotate(u.ang); ctx.globalAlpha = 0.28 * u.sa;
+        ctx.drawImage(guTint(u.type, 'shadow'), -w / 2, -h / 2, w, h); ctx.restore();
+      }
+      ctx.save(); ctx.translate(u.x, u.y); ctx.rotate(u.ang); ctx.globalAlpha = u.sa;
+      if (u.dead) ctx.drawImage(guTint(u.type, 'wreck'), -w / 2, -h / 2, w, h);
+      else if (night) ctx.drawImage(guTint(u.type, 'night'), -w / 2, -h / 2, w, h);
+      else ctx.drawImage(GUIMG, r[0], r[1], r[2], r[3], -w / 2, -h / 2, w, h);
+      ctx.restore();
+      if (u.hit > 0 && !u.dead) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.6; dspr(SP.glow, u.x, u.y, Math.max(w, h) / 30); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+      if (u.D.bar && !u.dead && u.hp < u.hp0) {
+        ctx.fillStyle = 'rgba(5,8,20,.6)'; ctx.fillRect(u.x - 18, u.y - h / 2 - 8, 36, 4);
+        ctx.fillStyle = '#ffb060'; ctx.fillRect(u.x - 18, u.y - h / 2 - 8, 36 * Math.max(0, u.hp / u.hp0), 4);
+      }
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  // ---- ground bosses: every third stage the boss sits on the ground (fortress, battleship or alien nest) ----
+  var GBIMG = null;
+  try { GBIMG = new Image(); GBIMG.onerror = function () { GBIMG = null; }; GBIMG.src = 'gb.png'; } catch (e) { GBIMG = null; }
+  var GBR = {"fort": [0, 0, 256, 246], "battleship": [258, 0, 82, 256], "hive": [342, 0, 238, 256]};
+  var GBK = { fields: 0, desert: 0, city: 0, snow: 0, sea: 1, storm: 1, volcano: 2, space: 2 };
+  var GBD = [
+    { img: 'fort', sz: 176, y: 150, pats: ['aim', 'ring', 'missiles', 'burst', 'aim', 'split'], esc: 'aa' },
+    { img: 'battleship', sz: 236, y: 170, pats: ['broadside', 'aim', 'missiles', 'broadside', 'ring', 'split'], esc: 'boat' },
+    { img: 'hive', sz: 180, y: 150, pats: ['spiral', 'drones', 'ring', 'burst', 'kami', 'aim'], esc: 'aturret' }
+  ];
+  function groundBossStage(s) { return s % 3 === 0 && GBIMG && GBIMG.naturalWidth && GUIMG && GUIMG.naturalWidth; }
+  function spawnGroundBoss() {
+    var s = G.stage, k = GBK[TH[BG.cur].gr] || 0, D = GBD[k], R = GBR[D.img];
+    var w = R[2] >= R[3] ? D.sz : D.sz * R[2] / R[3], h = R[3] >= R[2] ? D.sz : D.sz * R[3] / R[2];
+    var n = s < 6 ? 3 : s < 12 ? 4 : s < 18 ? 5 : 6, hp = 115 * Math.pow(s, 1.8);
+    G.boss = { gnd: true, gk: k, x: W / 2, y: -h / 2, gy: D.y, w: w, h: h, hp: hp, max: hp, hw: w * 0.42, hh: h * 0.42, ph: 0, cd: 1.6, pi: 0,
+      pats: D.pats.slice(0, n), v: 0, ready: false, rage: false, hit: 0, sweepT: 0, sw: 0, rot: 0, spT: 0, spA: 0, sw2: 0, dash: null };
+    G.bossHit = false;
+    for (var i = 0; i < 2; i++) {
+      var ed = GUD[D.esc], ER = GUR[D.esc], ew = ER[3] >= ER[2] ? ed.sz * ER[2] / ER[3] : ed.sz, eh = ER[3] >= ER[2] ? ed.sz : ed.sz * ER[3] / ER[2];
+      var m = (1 + (s - 1) * 0.7) * Math.pow(1.05, s - 1);
+      G.gu.push({ type: D.esc, D: ed, w: ew, h: eh, x: clamp(W / 2 + (i ? 1 : -1) * (w / 2 + 34), 24, W - 24), y: -h / 2 + (k === 1 ? h * 0.25 : 0), hp: ed.hp * m * 1.5, hp0: ed.hp * m * 1.5,
+        fire: 1.5 + i, hit: 0, dead: false, ang: ed.face === 1 ? Math.PI : 0, ph: rnd() * 6, sa: 1, sub: false, esc: true });
+    }
+    banner(t('boss'), t('gbn')[k], 2.2);
+  }
+  function groundBossMove(b, dt) {
+    if (!b.ready) {
+      b.y += 60 * dt;
+      G.gu.forEach(function (u) { if (u.esc && !u.dead) u.y += 39 * dt; });
+      if (b.y >= b.gy) { b.y = b.gy; b.ready = true; }
+      return;
+    }
+    if (b.gk === 1) { b.ph += dt * 0.35; b.x = W / 2 + Math.sin(b.ph) * 34; }
+    else b.x = W / 2 + (b.hit > 0 ? (rnd() - 0.5) * 2 : 0);
+  }
+  function drawGroundBoss() {
+    var b = G.boss; if (!b || !b.gnd || !GBIMG) return;
+    var R = GBR[GBD[b.gk].img], night = TH[BG.cur].gr === 'city';
+    ctx.save(); ctx.globalAlpha = 0.3; ctx.filter = 'none';
+    ctx.translate(b.x + 6, b.y + 8); ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.ellipse(0, 0, b.w * 0.48, b.h * 0.48, 0, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.drawImage(GBIMG, R[0], R[1], R[2], R[3], b.x - b.w / 2, b.y - b.h / 2, b.w, b.h);
+    if (night) { ctx.globalAlpha = 0.18; ctx.fillStyle = '#0c1230'; ctx.fillRect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h); ctx.globalAlpha = 1; }
+    if (b.rage || b.hit > 0) {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = b.hit > 0 ? 0.45 : 0.18 + Math.sin(G.t * 8) * 0.1;
+      dspr(SP.glow, b.x, b.y, Math.max(b.w, b.h) / 40);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
   }
 
   // ================= BOSS =================
@@ -2980,6 +3338,7 @@
     { pats: ['spiral', 'aim', 'burst', 'ring', 'burst'], hw: 44, hh: 44 }
   ];
   function spawnBoss() {
+    if (groundBossStage(G.stage)) { spawnGroundBoss(); return; }
     var s = G.stage, v = (s - 1) % 6, V = BOSS_V[v];
     var pats = V.pats.slice(0, s === 1 ? 2 : s === 2 ? 3 : s === 3 ? 4 : s < 8 ? 5 : 6);
     var hp = 100 * Math.pow(s, 1.8);
@@ -2996,6 +3355,9 @@
       var n = Math.min(9, 3 + Math.min(4, s) + (b.rage ? 2 : 0)), base = Math.atan2(G.py - b.y, G.px - b.x);
       for (i = 0; i < n; i++) { var a = base + (i - (n - 1) / 2) * 0.16; ebp(b.x, b.y + 30, Math.cos(a) * sp, Math.sin(a) * sp, 1); }
       b.cd = 1.1 * k;
+    } else if (p === 'broadside') {
+      [-0.36, -0.12, 0.12, 0.36].forEach(function (o) { var yy = b.y + o * b.h, aa = Math.atan2(G.py - yy, G.px - b.x); for (var q = -1; q <= 1; q += 2) ebp(b.x + q * b.w * 0.3, yy, Math.cos(aa) * sp * 0.8, Math.sin(aa) * sp * 0.8, 1); });
+      b.cd = 1.7 * k;
     } else if (p === 'ring') {
       var m = Math.min(40, 12 + s * 3); b.rot += 0.3;
       for (i = 0; i < m; i++) { var a2 = i / m * TAU + b.rot; ebp(b.x, b.y + 10, Math.cos(a2) * sp * 0.85, Math.sin(a2) * sp * 0.85, 1); }
@@ -3041,8 +3403,10 @@
     }
   }
   function updateBoss(b, dt) {
-    if (!b.ready) { b.y += 70 * dt; if (b.y >= 110) { b.y = 110; b.ready = true; } return; }
-    if (b.dash) dashMove(b, dt);
+    if (b.gnd) { groundBossMove(b, dt); if (!b.ready) return; }
+    else if (!b.ready) { b.y += 70 * dt; if (b.y >= 110) { b.y = 110; b.ready = true; } return; }
+    if (b.gnd) { /* sits on the ground */ }
+    else if (b.dash) dashMove(b, dt);
     else {
       b.ph += dt * (0.55 + Math.min(0.5, 0.07 * G.stage) + (b.rage ? 0.25 : 0));
       b.x = W / 2 + Math.sin(b.ph) * (W / 2 - b.hw - 8); b.y = 110 + Math.sin(b.ph * 1.7) * 14;
@@ -3123,12 +3487,12 @@
     for (i = 0; i < 8; i++) boom(b.x + (rnd() - 0.5) * 100, b.y + (rnd() - 0.5) * 60, 22, '#ffcf6a', true);
     if (save.cosm.boom !== 'std') for (i = 0; i < 3; i++) killBoom(b.x + (rnd() - 0.5) * 80, b.y, true);
     for (i = 0; i < 14; i++) G.co.push({ x: b.x + (rnd() - 0.5) * 90, y: b.y + (rnd() - 0.5) * 50, v: 3 + G.stage });
-    dropBonus(b.x - 30, b.y); dropBonus(b.x + 30, b.y);
+    dropBonus(b.x, b.y);
     spawnAlien(b.x, b.y + 10, rnd() < 0.25 ? 'cow' : 'alien');
     G.shake = 0.7; G.flash = 0.25; G.boss = null; G.lz = [];
     debris(b.x, b.y, 'tank', true); debris(b.x - 30, b.y, 'mother', true);
     sfx('boom', true); sfx('bomb'); vib([90, 40, 160]);
-    stat('bosses', 1);
+    stat('bosses', 1); passXP(25); if (b.gnd) stat('gbosses', 1);
     if (!G.bossHit) { stat('flawless', 1); pop(W / 2, 200, t('flaw'), '#4be3a0'); }
   }
 
@@ -3138,8 +3502,10 @@
     if (G.phase === 'tut') { tutLogic(dt); return; }
     if (G.phase === 'wave') {
       G.stT += dt; G.spawn -= dt;
-      if (G.spawn <= 0) { spawnEnemy(); G.spawn = Math.max(0.27, 1.0 - diff() * 0.11) * (0.7 + rnd() * 0.6); }
-      if (G.stT >= G.dur) { G.phase = 'warn'; G.pt = 2.8; banner(t('warn'), t('warn_sub'), 2.6); sfx('warn'); vib([60, 60, 60]); }
+      if (G.spawn <= 0) { spawnEnemy(); G.spawn = Math.max(0.27, 1.0 - diff() * 0.11) * (0.7 + rnd() * 0.6) * (runMod('swarm') ? 0.65 : 1); }
+      G.gsp -= dt; if (G.gsp <= 0) { spawnGround(); G.gsp = Math.max(2.2, 5.2 - diff() * 0.25) * (0.7 + rnd() * 0.6) * (runMod('ground') ? 0.35 : 1); }
+      if (G.mode === 's' && G.stT >= G.dur) { G.stage++; G.stT = 0; G.dur = 40; setTheme(themeOf(G.stage)); banner(t('th')[themeOf(G.stage)], t('mode_s'), 1.8); sfx('clear'); stat('stages', 1); passXP(10); }
+      else if (G.stT >= G.dur) { G.phase = 'warn'; G.pt = 2.8; banner(t('warn'), t('warn_sub'), 2.6); sfx('warn'); vib([60, 60, 60]); }
     } else if (G.phase === 'warn') {
       G.pt -= dt; if (G.pt <= 0) { spawnBoss(); G.phase = 'boss'; }
     } else if (G.phase === 'boss') {
@@ -3148,7 +3514,9 @@
         G.phase = 'clear'; G.pt = 2.8; G.coins += bonus; G.eb = [];
         G.hp = Math.min(G.maxhp, G.hp + 1);
         banner(t('cleared', G.stage), t('cleared_sub', rewardText(bonus, 0)), 2.7);
-        sfx('clear'); stat('stages', 1); persist();
+        sfx('clear'); stat('stages', 1); passXP(10);
+        if (G.mode === 'd') { var DC = dailyCh(); if (save.dch.day !== DC.day) save.dch = { day: DC.day, best: 0, done: false }; if (!save.dch.done) { save.dch.done = true; grant(0, 5); notify(t('mode_d'), t('daily_got', rewardText(0, 5))); } }
+        persist();
       }
     } else if (G.phase === 'clear') {
       G.pt -= dt; if (G.pt <= 0) nextStage();
@@ -3158,7 +3526,7 @@
         var n = Math.ceil(Math.max(0, G.pt));
         if (n !== G.cnt) { G.cnt = n; if (n > 0) { sfx('beep', n); vib(15); } }
       }
-      if (G.pt <= 0) { G.phase = 'wave'; G.spawn = 0.8; sfx('beep', 0); vib(40); banner(t('go_b'), '', 1); }
+      if (G.pt <= 0) { G.phase = 'wave'; G.spawn = 0.8; sfx('beep', 0); vib(40); banner(t('go_b'), G.mode === 'd' ? t('dm_' + G.dmod) : G.mode === 's' ? t('mode_s') : '', G.mode === 'c' ? 1 : 2); }
     }
   }
   function nextStage() {
@@ -3227,6 +3595,8 @@
     });
     if (G.boss) updateBoss(G.boss, dt);
     if (G.lz.length) updateLasers(dt);
+    BG.hold += ((G.boss && G.boss.gnd && G.boss.ready ? 1 : 0) - BG.hold) * Math.min(1, dt * 1.5);
+    groundLogic(dt);
 
     // player bullets can shoot down mines and missiles
     var shootable = G.eb.filter(function (q) { return q.hp > 0 && !q.dead; });
@@ -3266,6 +3636,8 @@
       }
     });
 
+    groundHits();
+
     // missiles
     G.ms.forEach(function (m) {
       if (m.dead) return;
@@ -3287,6 +3659,7 @@
         var dx = m.x - e.x, dy = m.y - e.y;
         if (dx * dx + dy * dy < (e.r + 6) * (e.r + 6)) { missileBlast(m, e); return; }
       }
+      for (var gi = 0; gi < G.gu.length; gi++) { var gu = G.gu[gi]; if (gu.dead || gu.sub || tgt !== gu) continue; if (Math.abs(m.x - gu.x) < gu.w * 0.45 + 4 && Math.abs(m.y - gu.y) < gu.h * 0.45 + 4) { missileBlast(m, gu); return; } }
       if (m.life <= 0 || m.y < -30 || m.x < -30 || m.x > W + 30) m.dead = true;
     });
     G.ms = G.ms.filter(function (m) { return !m.dead; });
@@ -3302,7 +3675,7 @@
       }
     });
     if (st !== 'play') return;
-    if (G.boss && G.boss.ready && G.inv <= 0 && Math.abs(G.px - G.boss.x) < G.boss.hw + 2 && Math.abs(G.py - G.boss.y) < G.boss.hh + 2) hurt();
+    if (G.boss && G.boss.ready && !G.boss.gnd && G.inv <= 0 && Math.abs(G.px - G.boss.x) < G.boss.hw + 2 && Math.abs(G.py - G.boss.y) < G.boss.hh + 2) hurt();
     if (st !== 'play') return;
     G.en = G.en.filter(function (e) { return e.hp > 0 && e.y < H + 60 && e.x > -80 && e.x < W + 80; });
 
@@ -3523,7 +3896,7 @@
         ctx.fillStyle = '#ff6a5a'; ctx.fillRect(e.x - 24, e.y - e.r - 12, 48 * Math.max(0, e.hp / e.hp0), 5);
       }
     });
-    if (G.boss) {
+    if (G.boss && !G.boss.gnd) {
       var b = G.boss;
       if (b.rage) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.25 + Math.sin(G.t * 8) * 0.12; dspr(SP.glow, b.x, b.y, 2.8); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
       dspr(bossSprite(G.stage), b.x, b.y, 1);
@@ -3540,6 +3913,12 @@
     G.ms.forEach(function (m) { drot(SP.msl, m.x, m.y, m.ang, 1); });
     ctx.globalAlpha = 0.3; G.pb.forEach(function (b) { dspr(b.spr, b.x - b.vx * 0.022, b.y - b.vy * 0.022, b.sc * 0.85); }); ctx.globalAlpha = 1;
     G.pb.forEach(function (b) { if (!b.add) dspr(b.spr, b.x, b.y, b.sc); });
+    if (TH[BG.cur].bright && G.eb.length) {
+      // on sand and snow the glowing shots need a dark rim to stay visible
+      ctx.fillStyle = 'rgba(30,12,40,.55)'; ctx.beginPath();
+      G.eb.forEach(function (b) { if (b.t === 'mine' || b.t === 'missile' || b.t === 'needle') return; var r = b.k ? 9 : b.t === 'split' ? 10 : 7.5; ctx.moveTo(b.x + r, b.y); ctx.arc(b.x, b.y, r, 0, TAU); });
+      ctx.fill();
+    }
     ctx.globalCompositeOperation = 'lighter';
     G.pb.forEach(function (b) { if (b.add) dspr(b.spr, b.x, b.y, b.sc); });
     G.eb.forEach(function (b) {
@@ -3676,7 +4055,7 @@
       var fr = Math.max(0, bb.hp / bb.max) * (W - 24);
       ctx.fillStyle = bb.rage ? '#ff5d6c' : '#ffb020'; ctx.fillRect(rtl() ? 12 + (W - 24) - fr : 12, 46, fr, 9);
       ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1; ctx.strokeRect(12.5, 46.5, W - 25, 8);
-      var bl = t('boss_label', t('bn')[bb.v]);
+      var bl = t('boss_label', bb.gnd ? t('gbn')[bb.gk] : t('bn')[bb.v]);
       ctx.textAlign = rtl() ? 'right' : 'left'; fit(bl, W - 28, 10, fD); ctx.fillStyle = '#e8ecff'; ctx.fillText(bl, startX(14, W - 28), 65);
     } else if (G.phase === 'wave') {
       ctx.fillStyle = 'rgba(5,8,20,.5)'; ctx.fillRect(12, 46, W - 24, 4);
